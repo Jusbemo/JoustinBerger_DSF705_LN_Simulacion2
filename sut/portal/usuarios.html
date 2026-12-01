@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usuarios y roles · Portal Andén</title>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<main>
+  <div class="cabecera-pagina">
+    <div>
+      <h1 data-test="titulo-pagina">Usuarios y roles</h1>
+      <p>Aquí se ve la matriz de permisos completa y se crean usuarios. Es la pantalla donde se prueba
+         la autorización: quién puede qué, y qué pasa cuando alguien intenta lo que no le toca.</p>
+    </div>
+  </div>
+
+  <div id="zona-aviso"></div>
+
+  <div class="rejilla-2" style="grid-template-columns:minmax(280px,560px)">
+    <div class="tarjeta" id="caja-crear">
+      <h2>Crear usuario</h2>
+      <p class="ayuda">Solo un <code>super_admin</code> puede crear otro <code>super_admin</code>:
+         con un admin, esa opción devuelve 403.</p>
+      <form id="form-usuario" novalidate data-test="form-usuario">
+        <div class="campo">
+          <label for="usuario">Nombre de usuario <span aria-hidden="true">*</span></label>
+          <input type="text" id="usuario" name="usuario" required placeholder="nuevo_qa"
+                 data-test="campo-usuario">
+          <div class="pista">Minúsculas, dígitos y guion bajo. Mínimo 4 caracteres.</div>
+        </div>
+        <div class="campo">
+          <label for="nombre">Nombre completo <span aria-hidden="true">*</span></label>
+          <input type="text" id="nombre" name="nombre" required placeholder="María Solís"
+                 data-test="campo-nombre">
+        </div>
+        <div class="campo">
+          <label for="clave">Contraseña <span aria-hidden="true">*</span></label>
+          <input type="password" id="clave" name="clave" required placeholder="mínimo 8 caracteres"
+                 data-test="campo-clave">
+        </div>
+        <div class="campo">
+          <label for="rol">Rol <span aria-hidden="true">*</span></label>
+          <select id="rol" name="rol" required data-test="campo-rol">
+            <option value="">— Seleccione —</option>
+          </select>
+          <div class="pista" id="desc-rol" data-test="descripcion-rol"></div>
+        </div>
+        <div class="campo">
+          <label class="interruptor" for="activo">
+            <input type="checkbox" id="activo" name="activo" checked data-test="campo-activo">
+            <span class="pista-sw"></span><span>Cuenta activa</span>
+          </label>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="primario" data-test="btn-crear-usuario">Crear usuario</button>
+          <span id="estado-form" class="pista" data-test="estado-form"></span>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+      <h2>Matriz de permisos</h2>
+      <p class="ayuda">Esta tabla sale de <code>GET /api/v1/roles</code>. Es el oráculo contra el que
+         se verifican las pruebas de autorización.</p>
+      <div class="tabla-contenedor">
+        <table data-test="tabla-matriz">
+          <thead><tr id="cab-matriz"><th>Permiso</th></tr></thead>
+          <tbody id="cuerpo-matriz"><tr><td class="vacio-tabla">Cargando…</td></tr></tbody>
+        </table>
+      </div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>Usuarios registrados</h2>
+    <div class="acciones" style="margin-bottom:12px">
+      <select id="filtro-rol" style="width:auto" data-test="filtro-rol">
+        <option value="">Todos los roles</option>
+      </select>
+      <button id="btn-recargar" class="mini" data-test="btn-recargar">Recargar</button>
+    </div>
+    <div class="tabla-contenedor">
+      <table data-test="tabla-usuarios">
+        <thead><tr><th>Usuario</th><th>Nombre</th><th>Rol</th><th>Estado</th><th>Creado</th><th>Acciones</th></tr></thead>
+        <tbody id="cuerpo-usuarios"><tr><td colspan="6" class="vacio-tabla" data-test="cargando">Cargando…</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer class="pie"><span>Andén Lab · usuarios y roles</span></footer>
+
+<script src="/app.js"></script>
+<script>
+(function () {
+  if (!Anden.proteger('usuarios:leer')) return;
+
+  var puedeCrear = Anden.puede('usuarios:crear');
+  var puedeEditar = Anden.puede('usuarios:editar');
+  var puedeBorrar = Anden.puede('usuarios:borrar');
+  if (!puedeCrear) document.getElementById('caja-crear').classList.add('oculto');
+
+  var roles = [];
+  var descripciones = {};
+
+  Anden.api('GET', '/roles').then(function (r) {
+    roles = r.datos.datos;
+    roles.forEach(function (x) { descripciones[x.rol] = x.descripcion; });
+
+    var sel = document.getElementById('rol');
+    var filtro = document.getElementById('filtro-rol');
+    roles.forEach(function (x) {
+      sel.insertAdjacentHTML('beforeend',
+        '<option value="' + x.rol + '" data-test="opcion-rol-' + x.rol + '">' + x.rol + '</option>');
+      filtro.insertAdjacentHTML('beforeend', '<option value="' + x.rol + '">' + x.rol + '</option>');
+    });
+
+    // matriz
+    var cab = document.getElementById('cab-matriz');
+    roles.forEach(function (x) {
+      cab.insertAdjacentHTML('beforeend', '<th data-test="col-' + x.rol + '">' + x.rol + '</th>');
+    });
+    document.getElementById('cuerpo-matriz').innerHTML =
+      r.datos.permisos_disponibles.map(function (p) {
+        return '<tr data-test="permiso-' + p.replace(':', '-') + '">' +
+          '<td><code>' + p + '</code></td>' +
+          roles.map(function (x) {
+            var tiene = r.datos.matriz[p].indexOf(x.rol) >= 0;
+            return '<td style="text-align:center" data-test="celda-' + p.replace(':', '-') + '-' + x.rol + '">' +
+              (tiene ? '<span class="insignia ok">sí</span>' : '<span class="insignia neutro">no</span>') + '</td>';
+          }).join('') + '</tr>';
+      }).join('');
+  }).catch(function (e) {
+    Anden.avisar('#zona-aviso', 'error', 'No se pudo cargar la matriz de roles', e.message);
+  });
+
+  document.getElementById('rol').addEventListener('change', function (e) {
+    document.getElementById('desc-rol').textContent = descripciones[e.target.value] || '';
+  });
+
+  function cargar() {
+    var f = document.getElementById('filtro-rol').value;
+    Anden.api('GET', '/usuarios' + (f ? '?rol=' + f : '')).then(function (r) {
+      var cuerpo = document.getElementById('cuerpo-usuarios');
+      if (!r.datos.datos.length) {
+        cuerpo.innerHTML = '<tr><td colspan="6" class="vacio-tabla" data-test="sin-usuarios">Sin usuarios.</td></tr>';
+        return;
+      }
+      cuerpo.innerHTML = r.datos.datos.map(function (u) {
+        var acciones = '';
+        if (puedeEditar) {
+          acciones += '<button class="mini" data-alternar="' + u.usuario + '" data-activo="' + u.activo +
+            '" data-test="alternar-' + u.usuario + '">' + (u.activo ? 'Desactivar' : 'Activar') + '</button> ';
+        }
+        if (puedeBorrar) acciones += '<button class="mini peligro" data-borrar="' + u.usuario +
+          '" data-test="borrar-' + u.usuario + '">Borrar</button>';
+        if (!acciones) acciones = '<span class="pista">Solo lectura</span>';
+        return '<tr data-test="fila-' + u.usuario + '">' +
+          '<td><code data-test="usuario-' + u.usuario + '">' + Anden.esc(u.usuario) + '</code></td>' +
+          '<td>' + Anden.esc(u.nombre) + '</td>' +
+          '<td><span class="insignia neutro" data-test="rol-' + u.usuario + '">' + u.rol + '</span></td>' +
+          '<td>' + (u.activo ? '<span class="insignia ok" data-test="estado-' + u.usuario + '">activo</span>'
+                             : '<span class="insignia no" data-test="estado-' + u.usuario + '">inactivo</span>') + '</td>' +
+          '<td>' + Anden.fecha(u.creado_en) + '</td>' +
+          '<td>' + acciones + '</td></tr>';
+      }).join('');
+
+      cuerpo.querySelectorAll('[data-alternar]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          Anden.api('PATCH', '/usuarios/' + b.dataset.alternar, { activo: b.dataset.activo !== 'true' })
+            .then(function () { Anden.toast('Usuario actualizado', 'ok'); cargar(); })
+            .catch(function (e) {
+              Anden.avisar('#zona-aviso', 'error', 'No se pudo actualizar (' + e.codigo + ')', e.message);
+            });
+        });
+      });
+      cuerpo.querySelectorAll('[data-borrar]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          Anden.confirmar('Borrar usuario', 'Se eliminará ' + b.dataset.borrar + '.', 'Sí, borrar')
+            .then(function (ok) {
+              if (!ok) return;
+              Anden.api('DELETE', '/usuarios/' + b.dataset.borrar)
+                .then(function () { Anden.toast('Usuario eliminado', 'ok'); cargar(); })
+                .catch(function (e) {
+                  Anden.avisar('#zona-aviso', 'error', 'No se pudo borrar (' + e.codigo + ')', e.message);
+                });
+            });
+        });
+      });
+    }).catch(function (err) {
+      document.getElementById('cuerpo-usuarios').innerHTML =
+        '<tr><td colspan="6" class="vacio-tabla" data-test="error-tabla">' + Anden.esc(err.message) + '</td></tr>';
+    });
+  }
+
+  document.getElementById('filtro-rol').addEventListener('change', cargar);
+  document.getElementById('btn-recargar').addEventListener('click', cargar);
+
+  document.getElementById('form-usuario').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = e.target;
+    Anden.limpiarErrores(form);
+    Anden.limpiarAviso('#zona-aviso');
+    var u = document.getElementById('usuario');
+    var n = document.getElementById('nombre');
+    var c = document.getElementById('clave');
+    var r = document.getElementById('rol');
+    var malo = false;
+    if (!u.value.trim()) { Anden.marcarError(u, 'El usuario es obligatorio.'); malo = true; }
+    else if (!/^[a-z0-9_]{4,}$/.test(u.value.trim()))
+      { Anden.marcarError(u, 'Mínimo 4 caracteres, solo minúsculas, dígitos y guion bajo.'); malo = true; }
+    if (!n.value.trim()) { Anden.marcarError(n, 'El nombre es obligatorio.'); malo = true; }
+    if (!c.value) { Anden.marcarError(c, 'La contraseña es obligatoria.'); malo = true; }
+    else if (c.value.length < 8) { Anden.marcarError(c, 'La contraseña debe tener al menos 8 caracteres.'); malo = true; }
+    if (!r.value) { Anden.marcarError(r, 'Elija un rol.'); malo = true; }
+    if (malo) return;
+
+    Anden.api('POST', '/usuarios', {
+      usuario: u.value.trim(), nombre: n.value.trim(), clave: c.value,
+      rol: r.value, activo: document.getElementById('activo').checked
+    }).then(function (res) {
+      Anden.toast('Usuario ' + res.datos.usuario + ' creado', 'ok');
+      document.getElementById('estado-form').textContent = 'Creado con rol ' + res.datos.rol;
+      form.reset();
+      document.getElementById('desc-rol').textContent = '';
+      cargar();
+    }).catch(function (err) {
+      Anden.pintarFallosApi(form, err);
+      Anden.avisar('#zona-aviso', 'error',
+        'No se creó el usuario (' + err.estado + ' ' + err.codigo + ')', err.message);
+    });
+  });
+
+  cargar();
+})();
+</script>
+</body>
+</html>

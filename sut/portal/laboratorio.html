@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio de selectores · Portal Andén</title>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<main>
+  <div class="cabecera-pagina">
+    <div>
+      <h1 data-test="titulo-pagina">Laboratorio de selectores</h1>
+      <p>Cada bloque reproduce una dificultad real de la automatización web. No necesita sesión: se
+         puede abrir directo para practicar. Debajo de cada caso está lo que se aprende.</p>
+    </div>
+    <div class="acciones"><a class="boton" href="/" data-test="btn-inicio">Ir al portal</a></div>
+  </div>
+
+  <!-- ══════════ 1 · ESTRATEGIAS DE LOCALIZACIÓN ══════════ -->
+  <div class="tarjeta">
+    <div class="lab-seccion">
+      <h3>1 · El mismo botón, seis formas de encontrarlo</h3>
+      <p>Todas funcionan hoy. La diferencia está en cuál sobrevive a un rediseño.</p>
+      <div class="acciones">
+        <button id="boton-estrella" name="confirmar_compra" class="primario"
+                data-test="boton-estrella" title="Confirmar la compra">Confirmar compra</button>
+        <span id="eco-estrella" class="pista" data-test="eco-estrella">Aún no lo ha pulsado.</span>
+      </div>
+      <details style="margin-top:12px">
+        <summary>Las seis formas, de la más robusta a la más frágil</summary>
+        <ol style="font-size:13.5px;line-height:1.8">
+          <li><code>get_by_role("button", name="Confirmar compra")</code> — por lo que ES y lo que dice.</li>
+          <li><code>get_by_test_id("boton-estrella")</code> — atributo puesto para pruebas.</li>
+          <li><code>get_by_text("Confirmar compra")</code> — se rompe al traducir la página.</li>
+          <li><code>locator("#boton-estrella")</code> — identificador, estable pero no semántico.</li>
+          <li><code>locator("[name='confirmar_compra']")</code> — atributo de formulario.</li>
+          <li><code>locator("div.acciones &gt; button:nth-child(1)")</code> — posición: el peor.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>2 · Dos elementos con el mismo texto</h3>
+      <p>Un localizador que encuentra dos cosas hace fallar la prueba en modo estricto. Hay que
+         acotar el ámbito antes de buscar.</p>
+      <div class="rejilla" data-test="seccion-ambigua">
+        <div class="resumen" data-test="tarjeta-norte">
+          <strong>Sucursal Norte</strong>
+          <div class="acciones"><button class="mini" data-test="guardar-norte">Guardar</button></div>
+        </div>
+        <div class="resumen" data-test="tarjeta-sur">
+          <strong>Sucursal Sur</strong>
+          <div class="acciones"><button class="mini" data-test="guardar-sur">Guardar</button></div>
+        </div>
+      </div>
+      <p class="pista" style="margin-top:10px">
+        <code>page.get_by_role("button", name="Guardar")</code> encuentra dos. Lo correcto:
+        <code>page.get_by_test_id("tarjeta-sur").get_by_role("button", name="Guardar")</code>.
+      </p>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>3 · Oculto, vacío o inexistente: no son lo mismo</h3>
+      <p>Tres estados distintos que exigen tres aserciones distintas.</p>
+      <div class="acciones">
+        <span data-test="existe-visible">Existe y se ve</span>
+        <span data-test="existe-oculto" style="display:none">Existe pero está oculto</span>
+        <span data-test="existe-vacio"></span>
+        <button class="mini" id="btn-crear-elemento" data-test="btn-crear-elemento">Crear el que no existe</button>
+      </div>
+      <div id="zona-creado" data-test="zona-creado"></div>
+      <p class="pista" style="margin-top:8px">
+        <code>to_be_visible()</code> para el primero, <code>to_be_hidden()</code> para el segundo,
+        <code>to_have_count(0)</code> para el que no existe. Confundirlos es la causa número uno de
+        falsos verdes en interfaz.</p>
+    </div>
+  </div>
+
+  <!-- ══════════ 2 · TIEMPO Y SINCRONIZACIÓN ══════════ -->
+  <div class="tarjeta">
+    <h2>Tiempo y sincronización</h2>
+    <p class="ayuda">Todo este bloque se resuelve con la espera automática de Playwright. Ni un solo
+       <code>sleep</code> hace falta.</p>
+
+    <div class="lab-seccion">
+      <h3>4 · Elemento que aparece tarde</h3>
+      <p>Pulse y espere. El texto llega entre 1 y 3 segundos después.</p>
+      <div class="acciones">
+        <button id="btn-tarde" data-test="btn-aparece-tarde">Pedir el dato lento</button>
+        <span id="spinner-tarde" class="oculto" data-test="spinner">⏳ cargando…</span>
+      </div>
+      <div id="resultado-tarde" style="margin-top:10px"></div>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>5 · Botón que se habilita solo</h3>
+      <p>Empieza deshabilitado y se habilita a los 2 segundos. <code>click()</code> espera solo.</p>
+      <div class="acciones">
+        <button id="btn-lento-habilita" disabled data-test="btn-se-habilita">Esperando permiso…</button>
+        <span id="eco-habilita" class="pista" data-test="eco-habilita"></span>
+      </div>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>6 · Texto que cambia en el sitio</h3>
+      <p>Un contador que se actualiza cada segundo: sirve para practicar <code>to_have_text</code>
+         con reintento.</p>
+      <p style="font-size:20px;font-weight:700" data-test="contador-vivo" id="contador-vivo">0</p>
+      <div class="acciones">
+        <button class="mini" id="btn-parar-contador" data-test="btn-parar-contador">Detener</button>
+      </div>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>7 · Aviso que se desvanece</h3>
+      <p>El toast dura 3 segundos. Hay que afirmar que apareció y después que desapareció.</p>
+      <div class="acciones">
+        <button id="btn-toast-lab" data-test="btn-toast">Mostrar aviso temporal</button>
+      </div>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>8 · Elemento que se mueve</h3>
+      <p>Playwright espera a que el elemento esté <em>estable</em> antes de pulsarlo: no hace falta
+         perseguirlo.</p>
+      <div style="height:54px;position:relative;overflow:hidden">
+        <button id="btn-movil" data-test="btn-movil" class="mini primario"
+                style="position:absolute;left:0;transition:left 1.2s ease-in-out">Atrápeme</button>
+      </div>
+      <span id="eco-movil" class="pista" data-test="eco-movil"></span>
+    </div>
+  </div>
+
+  <!-- ══════════ 3 · CONTROLES DE FORMULARIO ══════════ -->
+  <div class="tarjeta">
+    <h2>Todos los controles de formulario</h2>
+    <form id="form-lab" data-test="form-laboratorio">
+      <div class="rejilla">
+        <div class="campo">
+          <label for="lab-texto">Texto</label>
+          <input type="text" id="lab-texto" name="texto" placeholder="Escriba algo" data-test="lab-texto">
+        </div>
+        <div class="campo">
+          <label for="lab-email">Correo (validación nativa)</label>
+          <input type="email" id="lab-email" name="email" required placeholder="correo@ufide.ac.cr"
+                 data-test="lab-email">
+        </div>
+        <div class="campo">
+          <label for="lab-numero">Número</label>
+          <input type="number" id="lab-numero" name="numero" min="0" max="100" step="5" value="25"
+                 data-test="lab-numero">
+        </div>
+        <div class="campo">
+          <label for="lab-tel">Teléfono</label>
+          <input type="tel" id="lab-tel" name="tel" pattern="[0-9]{4}-[0-9]{4}" placeholder="8888-8888"
+                 data-test="lab-tel">
+        </div>
+        <div class="campo">
+          <label for="lab-url">Dirección web</label>
+          <input type="url" id="lab-url" name="url" placeholder="https://" data-test="lab-url">
+        </div>
+        <div class="campo">
+          <label for="lab-fecha">Fecha</label>
+          <input type="date" id="lab-fecha" name="fecha" data-test="lab-fecha">
+        </div>
+        <div class="campo">
+          <label for="lab-hora">Hora</label>
+          <input type="time" id="lab-hora" name="hora" data-test="lab-hora">
+        </div>
+        <div class="campo">
+          <label for="lab-busqueda">Búsqueda</label>
+          <input type="search" id="lab-busqueda" name="busqueda" data-test="lab-busqueda">
+        </div>
+        <div class="campo">
+          <label for="lab-lectura">Solo lectura (readonly)</label>
+          <input type="text" id="lab-lectura" value="No se puede escribir, pero sí leer" readonly
+                 data-test="lab-readonly">
+        </div>
+        <div class="campo">
+          <label for="lab-deshabilitado">Deshabilitado (disabled)</label>
+          <input type="text" id="lab-deshabilitado" value="Ni leer ni escribir" disabled
+                 data-test="lab-disabled">
+        </div>
+      </div>
+
+      <div class="rejilla">
+        <div class="campo">
+          <label for="lab-select">Lista desplegable</label>
+          <select id="lab-select" name="select" data-test="lab-select">
+            <option value="">— Elija —</option>
+            <option value="cr">Costa Rica</option>
+            <option value="pa">Panamá</option>
+            <option value="ni">Nicaragua</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="lab-select-dep">Lista dependiente</label>
+          <select id="lab-select-dep" name="provincia" disabled data-test="lab-select-dependiente">
+            <option value="">Elija primero un país</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="lab-multiple">Lista múltiple</label>
+          <select id="lab-multiple" name="multiple" multiple size="4" data-test="lab-multiple">
+            <option value="a">Opción A</option><option value="b">Opción B</option>
+            <option value="c">Opción C</option><option value="d">Opción D</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset data-test="lab-radios">
+        <legend>Grupo de radios</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="envio_lab" value="express" data-test="radio-express"> Express</label>
+          <label class="opcion"><input type="radio" name="envio_lab" value="normal" checked data-test="radio-normal"> Normal</label>
+          <label class="opcion"><input type="radio" name="envio_lab" value="retiro" data-test="radio-retiro"> Retiro en tienda</label>
+        </div>
+      </fieldset>
+
+      <fieldset data-test="lab-casillas">
+        <legend>Casillas, incluida una en estado indeterminado</legend>
+        <div class="opciones">
+          <label class="opcion"><input type="checkbox" id="lab-padre" data-test="casilla-padre"> Todas las categorías</label>
+          <label class="opcion"><input type="checkbox" class="hija" value="abarrotes" data-test="casilla-abarrotes"> Abarrotes</label>
+          <label class="opcion"><input type="checkbox" class="hija" value="lacteos" data-test="casilla-lacteos"> Lácteos</label>
+          <label class="opcion"><input type="checkbox" class="hija" value="farmacia" data-test="casilla-farmacia"> Farmacia</label>
+        </div>
+        <p class="pista" data-test="estado-casillas" id="estado-casillas">Ninguna seleccionada.</p>
+      </fieldset>
+
+      <div class="rejilla">
+        <div class="campo">
+          <label class="interruptor" for="lab-switch">
+            <input type="checkbox" id="lab-switch" data-test="lab-interruptor">
+            <span class="pista-sw"></span><span>Interruptor con apariencia propia</span>
+          </label>
+        </div>
+        <div class="campo">
+          <label for="lab-rango">Rango: <output id="lab-rango-valor" data-test="lab-rango-valor">50</output></label>
+          <input type="range" id="lab-rango" min="0" max="100" value="50" data-test="lab-rango">
+        </div>
+        <div class="campo">
+          <label for="lab-color">Color</label>
+          <input type="color" id="lab-color" value="#1f3a5f" style="width:70px;height:38px;padding:3px"
+                 data-test="lab-color">
+        </div>
+        <div class="campo">
+          <label for="lab-archivo">Archivo</label>
+          <input type="file" id="lab-archivo" data-test="lab-archivo">
+          <div class="pista" data-test="lab-archivo-nombre" id="lab-archivo-nombre">Sin archivo</div>
+        </div>
+      </div>
+
+      <div class="campo">
+        <label for="lab-area">Área de texto</label>
+        <textarea id="lab-area" name="area" placeholder="Varias líneas…" data-test="lab-textarea"></textarea>
+      </div>
+
+      <div class="acciones">
+        <button type="submit" class="primario" data-test="lab-enviar">Enviar formulario</button>
+        <button type="reset" data-test="lab-reset">Limpiar</button>
+      </div>
+      <div id="lab-resultado" class="oculto" style="margin-top:14px"></div>
+    </form>
+  </div>
+
+  <!-- ══════════ 4 · ESTRUCTURAS DE INTERFAZ ══════════ -->
+  <div class="tarjeta">
+    <h2>Estructuras de interfaz</h2>
+
+    <div class="lab-seccion">
+      <h3>9 · Pestañas</h3>
+      <div class="pestanas" role="tablist" data-test="pestanas">
+        <button role="tab" aria-selected="true" data-panel="p1" data-test="pestana-resumen">Resumen</button>
+        <button role="tab" aria-selected="false" data-panel="p2" data-test="pestana-detalle">Detalle</button>
+        <button role="tab" aria-selected="false" data-panel="p3" data-test="pestana-historial">Historial</button>
+      </div>
+      <div id="p1" role="tabpanel" data-test="panel-resumen">Contenido del resumen.</div>
+      <div id="p2" role="tabpanel" class="oculto" data-test="panel-detalle">Contenido del detalle.</div>
+      <div id="p3" role="tabpanel" class="oculto" data-test="panel-historial">Contenido del historial.</div>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>10 · Acordeón</h3>
+      <details data-test="acordeon-1"><summary>¿Qué es una aserción?</summary>
+        <p>La comparación entre lo esperado y lo obtenido. Sin ella no hay prueba.</p></details>
+      <details data-test="acordeon-2"><summary>¿Por qué no usar XPath absoluto?</summary>
+        <p>Porque describe una ruta y cualquier contenedor nuevo la invalida.</p></details>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>11 · Menú que aparece al pasar el mouse</h3>
+      <p>Exige <code>hover()</code> antes de pulsar: el enlace no existe visualmente hasta entonces.</p>
+      <div class="menu-flotante" data-test="menu-flotante">
+        <button class="mini" data-test="btn-menu">Opciones ▾</button>
+        <div class="lista">
+          <a href="#" data-test="menu-exportar">Exportar</a>
+          <a href="#" data-test="menu-imprimir">Imprimir</a>
+          <a href="#" data-test="menu-archivar">Archivar</a>
+        </div>
+      </div>
+      <span id="eco-menu" class="pista" data-test="eco-menu"></span>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>12 · Ventana modal</h3>
+      <div class="acciones">
+        <button id="btn-abrir-modal" data-test="btn-abrir-modal">Abrir modal</button>
+        <span id="eco-modal" class="pista" data-test="eco-modal"></span>
+      </div>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>13 · Diálogos nativos del navegador</h3>
+      <p>Playwright los atiende con <code>page.on("dialog", …)</code>. Si nadie los atiende, la prueba
+         se queda esperando.</p>
+      <div class="acciones">
+        <button id="btn-alert" data-test="btn-alert">alert()</button>
+        <button id="btn-confirm" data-test="btn-confirm">confirm()</button>
+        <button id="btn-prompt" data-test="btn-prompt">prompt()</button>
+        <span id="eco-dialogo" class="pista" data-test="eco-dialogo">Sin respuesta todavía.</span>
+      </div>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>14 · Marco embebido (iframe)</h3>
+      <p>Lo de adentro no se alcanza desde la página: hay que entrar con
+         <code>frame_locator</code>.</p>
+      <iframe src="/marco.html" title="Contenido embebido" data-test="marco"></iframe>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>15 · Shadow DOM</h3>
+      <p>Playwright atraviesa el shadow abierto sin configuración: un selector normal lo encuentra.</p>
+      <div id="anfitrion-shadow" data-test="anfitrion-shadow"></div>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>16 · Enlace que abre otra pestaña</h3>
+      <p>Se captura con <code>context.expect_page()</code>, no se sigue el enlace a ciegas.</p>
+      <a href="/marco.html" target="_blank" rel="noopener" data-test="enlace-nueva-pestana">
+        Abrir en una pestaña nueva</a>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>17 · Contenedor con scroll propio</h3>
+      <p>El elemento del fondo existe pero no está a la vista: <code>scroll_into_view_if_needed()</code>.</p>
+      <div style="max-height:120px;overflow:auto;border:1px solid var(--linea);border-radius:6px;padding:10px"
+           data-test="caja-scroll">
+        <p>Línea 1</p><p>Línea 2</p><p>Línea 3</p><p>Línea 4</p><p>Línea 5</p>
+        <p>Línea 6</p><p>Línea 7</p><p>Línea 8</p>
+        <button class="mini" data-test="btn-del-fondo">Botón del fondo</button>
+      </div>
+      <span id="eco-fondo" class="pista" data-test="eco-fondo"></span>
+    </div>
+  </div>
+
+  <!-- ══════════ 5 · INTERACCIONES AVANZADAS ══════════ -->
+  <div class="tarjeta">
+    <h2>Interacciones avanzadas</h2>
+
+    <div class="lab-seccion">
+      <h3>18 · Arrastrar y soltar</h3>
+      <div class="rejilla">
+        <div>
+          <p class="pista">Productos por asignar</p>
+          <div id="origen" class="zona-soltar" data-test="zona-origen">
+            <div class="ficha-arrastrable" draggable="true" data-test="ficha-arroz">Arroz 1 kg</div>
+            <div class="ficha-arrastrable" draggable="true" data-test="ficha-leche">Leche 1 L</div>
+          </div>
+        </div>
+        <div>
+          <p class="pista">Ruta del viernes</p>
+          <div id="destino" class="zona-soltar" data-test="zona-destino"></div>
+        </div>
+      </div>
+      <span id="eco-arrastre" class="pista" data-test="eco-arrastre">Nada asignado todavía.</span>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>19 · Doble clic y clic derecho</h3>
+      <div class="acciones">
+        <button id="btn-doble" data-test="btn-doble-clic">Doble clic aquí</button>
+        <button id="btn-derecho" data-test="btn-clic-derecho">Clic derecho aquí</button>
+        <span id="eco-clics" class="pista" data-test="eco-clics">Sin interacción.</span>
+      </div>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>20 · Atajo de teclado</h3>
+      <p>Pulse <kbd>Ctrl</kbd> + <kbd>G</kbd> con el foco en la caja para «guardar».</p>
+      <input type="text" id="caja-atajo" placeholder="Haga clic aquí y pulse Ctrl+G"
+             data-test="caja-atajo" style="max-width:320px">
+      <span id="eco-atajo" class="pista" data-test="eco-atajo"></span>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>21 · Autocompletado que consulta al servidor</h3>
+      <p>Escriba tres letras: la lista se llena pidiendo productos a la API real.</p>
+      <input type="text" id="autocompletar" placeholder="arr, lec, caf…" autocomplete="off"
+             data-test="campo-autocompletar" style="max-width:320px">
+      <ul id="sugerencias" data-test="lista-sugerencias"
+          style="list-style:none;padding:0;margin:8px 0 0;max-width:320px"></ul>
+      <span id="eco-sugerencia" class="pista" data-test="eco-sugerencia"></span>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>22 · Carga perezosa al bajar</h3>
+      <p>Cada vez que llega al final, se agregan cinco filas más.</p>
+      <div id="lista-infinita" style="max-height:170px;overflow:auto;border:1px solid var(--linea);
+           border-radius:6px;padding:10px" data-test="lista-infinita"></div>
+      <span class="pista" data-test="contador-infinito" id="contador-infinito">10 elementos cargados</span>
+    </div>
+
+    <div class="lab-seccion">
+      <h3>23 · Tabla editable en línea</h3>
+      <div class="tabla-contenedor">
+        <table data-test="tabla-editable">
+          <thead><tr><th data-ordenar="producto">Producto</th><th class="num" data-ordenar="cantidad">Cantidad</th><th>Acción</th></tr></thead>
+          <tbody id="cuerpo-editable"></tbody>
+        </table>
+      </div>
+      <span id="eco-editable" class="pista" data-test="eco-editable"></span>
+    </div>
+  </div>
+</main>
+
+<footer class="pie">
+  <span>Andén Lab · laboratorio de selectores · 23 casos</span>
+  <span>Ninguno de estos bloques necesita sesión iniciada.</span>
+</footer>
+
+<script src="/app.js"></script>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var sesion = Anden.leerSesion();
+  if (sesion) Anden.pintarBarra();
+
+  /* 1 · botón estrella */
+  $('#boton-estrella').addEventListener('click', function () {
+    $('#eco-estrella').textContent = 'Pulsado a las ' + new Date().toLocaleTimeString('es-CR');
+  });
+
+  /* 3 · crear el que no existe */
+  $('#btn-crear-elemento').addEventListener('click', function () {
+    $('#zona-creado').innerHTML =
+      '<p data-test="elemento-nuevo" style="color:var(--bueno);font-weight:600">' +
+      'Ahora sí existo. Antes mi conteo era cero.</p>';
+  });
+
+  /* 4 · aparece tarde */
+  $('#btn-tarde').addEventListener('click', function () {
+    var b = this;
+    b.disabled = true;
+    $('#spinner-tarde').classList.remove('oculto');
+    $('#resultado-tarde').innerHTML = '';
+    var ms = 1000 + Math.floor(Math.random() * 2000);
+    setTimeout(function () {
+      $('#spinner-tarde').classList.add('oculto');
+      $('#resultado-tarde').innerHTML =
+        '<div class="aviso ok" data-test="dato-lento">Dato recibido después de ' + ms + ' ms.</div>';
+      b.disabled = false;
+    }, ms);
+  });
+
+  /* 5 · se habilita solo */
+  setTimeout(function () {
+    var b = $('#btn-lento-habilita');
+    b.disabled = false;
+    b.textContent = 'Ya puede pulsarme';
+  }, 2000);
+  $('#btn-lento-habilita').addEventListener('click', function () {
+    $('#eco-habilita').textContent = 'Pulsado correctamente.';
+  });
+
+  /* 6 · contador vivo */
+  var n = 0, tic = setInterval(function () {
+    n++; $('#contador-vivo').textContent = n;
+  }, 1000);
+  $('#btn-parar-contador').addEventListener('click', function () {
+    clearInterval(tic);
+    this.textContent = 'Detenido';
+    this.disabled = true;
+  });
+
+  /* 7 · toast */
+  $('#btn-toast-lab').addEventListener('click', function () {
+    Anden.toast('Este aviso desaparece en 3 segundos', 'ok', 3000);
+  });
+
+  /* 8 · botón móvil */
+  var movil = $('#btn-movil'), izq = false;
+  setInterval(function () {
+    izq = !izq;
+    movil.style.left = izq ? '55%' : '0';
+  }, 1400);
+  movil.addEventListener('click', function () {
+    $('#eco-movil').textContent = 'Atrapado. Playwright esperó a que dejara de moverse.';
+  });
+
+  /* formulario de laboratorio */
+  $('#lab-select').addEventListener('change', function (e) {
+    var dep = $('#lab-select-dep');
+    var mapa = {
+      cr: ['San José', 'Alajuela', 'Cartago', 'Heredia', 'Guanacaste', 'Puntarenas', 'Limón'],
+      pa: ['Panamá', 'Colón', 'Chiriquí'],
+      ni: ['Managua', 'León', 'Granada']
+    };
+    var ops = mapa[e.target.value];
+    if (!ops) {
+      dep.innerHTML = '<option value="">Elija primero un país</option>';
+      dep.disabled = true;
+      return;
+    }
+    dep.disabled = false;
+    dep.innerHTML = '<option value="">— Elija —</option>' +
+      ops.map(function (o) { return '<option value="' + o + '">' + o + '</option>'; }).join('');
+  });
+
+  var padre = $('#lab-padre');
+  var hijas = Array.prototype.slice.call(document.querySelectorAll('.hija'));
+  function refrescarCasillas() {
+    var marcadas = hijas.filter(function (h) { return h.checked; }).length;
+    padre.indeterminate = marcadas > 0 && marcadas < hijas.length;
+    padre.checked = marcadas === hijas.length;
+    $('#estado-casillas').textContent = marcadas === 0 ? 'Ninguna seleccionada.' :
+      marcadas === hijas.length ? 'Todas seleccionadas.' : marcadas + ' de ' + hijas.length + ' seleccionadas (estado indeterminado).';
+  }
+  padre.addEventListener('change', function () {
+    hijas.forEach(function (h) { h.checked = padre.checked; });
+    refrescarCasillas();
+  });
+  hijas.forEach(function (h) { h.addEventListener('change', refrescarCasillas); });
+  refrescarCasillas();
+
+  $('#lab-rango').addEventListener('input', function (e) {
+    $('#lab-rango-valor').textContent = e.target.value;
+  });
+  $('#lab-archivo').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    $('#lab-archivo-nombre').textContent = f ? f.name + ' · ' + f.size + ' bytes' : 'Sin archivo';
+  });
+  $('#form-lab').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var datos = new FormData(e.target);
+    var pares = [];
+    datos.forEach(function (v, k) { pares.push(k + ' = ' + v); });
+    var multi = Array.prototype.slice.call($('#lab-multiple').selectedOptions)
+      .map(function (o) { return o.value; });
+    if (multi.length) pares.push('multiple = ' + multi.join(', '));
+    var z = $('#lab-resultado');
+    z.className = 'aviso ok';
+    z.setAttribute('data-test', 'lab-enviado');
+    z.innerHTML = '<strong>Formulario enviado</strong>' + pares.join(' · ');
+    z.classList.remove('oculto');
+  });
+
+  /* 9 · pestañas */
+  document.querySelectorAll('[data-panel]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('[data-panel]').forEach(function (o) {
+        o.setAttribute('aria-selected', 'false');
+        document.getElementById(o.dataset.panel).classList.add('oculto');
+      });
+      b.setAttribute('aria-selected', 'true');
+      document.getElementById(b.dataset.panel).classList.remove('oculto');
+    });
+  });
+
+  /* 11 · menú flotante */
+  document.querySelectorAll('.menu-flotante .lista a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      $('#eco-menu').textContent = 'Eligió: ' + a.textContent;
+    });
+  });
+
+  /* 12 · modal */
+  $('#btn-abrir-modal').addEventListener('click', function () {
+    Anden.confirmar('Modal de ejemplo',
+      'Esta ventana se cierra con el botón, con Escape o pulsando fuera.', 'Aceptar')
+      .then(function (ok) {
+        $('#eco-modal').textContent = ok ? 'Aceptó el modal.' : 'Canceló el modal.';
+      });
+  });
+
+  /* 13 · diálogos nativos */
+  $('#btn-alert').addEventListener('click', function () {
+    window.alert('Soy un alert nativo del navegador.');
+    $('#eco-dialogo').textContent = 'El alert se cerró.';
+  });
+  $('#btn-confirm').addEventListener('click', function () {
+    var r = window.confirm('¿Confirma la operación?');
+    $('#eco-dialogo').textContent = r ? 'Confirmó (true).' : 'Canceló (false).';
+  });
+  $('#btn-prompt').addEventListener('click', function () {
+    var r = window.prompt('Escriba el código del cupón:', 'DESC20');
+    $('#eco-dialogo').textContent = r === null ? 'Canceló el prompt.' : 'Escribió: ' + r;
+  });
+
+  /* 15 · shadow DOM */
+  (function () {
+    var anfitrion = $('#anfitrion-shadow');
+    var raiz = anfitrion.attachShadow({ mode: 'open' });
+    raiz.innerHTML =
+      '<style>.caja{border:2px solid #2a7f8e;border-radius:8px;padding:12px;font-family:inherit}' +
+      'button{font:inherit;padding:7px 12px;border-radius:6px;border:1px solid #ccc;cursor:pointer}</style>' +
+      '<div class="caja"><p data-test="texto-shadow">Este texto vive dentro del shadow DOM.</p>' +
+      '<button data-test="boton-shadow">Botón de adentro</button>' +
+      '<p data-test="eco-shadow"></p></div>';
+    raiz.querySelector('[data-test="boton-shadow"]').addEventListener('click', function () {
+      raiz.querySelector('[data-test="eco-shadow"]').textContent = 'Pulsado dentro del shadow.';
+    });
+  })();
+
+  /* 17 · botón del fondo */
+  $('[data-test="btn-del-fondo"]').addEventListener('click', function () {
+    $('#eco-fondo').textContent = 'Pulsó el botón que estaba fuera de la vista.';
+  });
+
+  /* 18 · arrastrar y soltar */
+  (function () {
+    var arrastrado = null;
+    document.querySelectorAll('.ficha-arrastrable').forEach(function (f) {
+      f.addEventListener('dragstart', function (e) {
+        arrastrado = f;
+        e.dataTransfer.setData('text/plain', f.dataset.test);
+        e.dataTransfer.effectAllowed = 'move';
+      });
+    });
+    var destino = $('#destino');
+    destino.addEventListener('dragover', function (e) {
+      e.preventDefault();
+      destino.classList.add('encima');
+    });
+    destino.addEventListener('dragleave', function () { destino.classList.remove('encima'); });
+    destino.addEventListener('drop', function (e) {
+      e.preventDefault();
+      destino.classList.remove('encima');
+      if (arrastrado) {
+        destino.appendChild(arrastrado);
+        var n = destino.querySelectorAll('.ficha-arrastrable').length;
+        $('#eco-arrastre').textContent = n + ' producto(s) en la ruta del viernes.';
+        arrastrado = null;
+      }
+    });
+  })();
+
+  /* 19 · doble clic y clic derecho */
+  $('#btn-doble').addEventListener('dblclick', function () {
+    $('#eco-clics').textContent = 'Recibió un doble clic.';
+  });
+  $('#btn-derecho').addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+    $('#eco-clics').textContent = 'Recibió un clic derecho.';
+  });
+
+  /* 20 · atajo de teclado */
+  $('#caja-atajo').addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'g') {
+      e.preventDefault();
+      $('#eco-atajo').textContent = 'Guardado con el atajo.';
+    }
+  });
+
+  /* 21 · autocompletado contra la API */
+  var temporizador = null;
+  $('#autocompletar').addEventListener('input', function (e) {
+    var t = e.target.value.trim();
+    clearTimeout(temporizador);
+    var lista = $('#sugerencias');
+    if (t.length < 3) { lista.innerHTML = ''; return; }
+    temporizador = setTimeout(function () {
+      var s = Anden.leerSesion();
+      var cab = s ? { Authorization: 'Bearer ' + s.token } : {};
+      fetch('/api/v1/productos?limite=5&q=' + encodeURIComponent(t), { headers: cab })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var items = (d && d.datos) || [];
+          if (!items.length) {
+            lista.innerHTML = '<li class="pista" data-test="sin-sugerencias">Sin coincidencias.</li>';
+            return;
+          }
+          lista.innerHTML = items.map(function (p) {
+            return '<li><button type="button" class="mini" style="width:100%;text-align:left" ' +
+              'data-test="sugerencia-' + p.sku + '">' + Anden.esc(p.nombre) + '</button></li>';
+          }).join('');
+          lista.querySelectorAll('button').forEach(function (b, i) {
+            b.addEventListener('click', function () {
+              $('#autocompletar').value = items[i].nombre;
+              lista.innerHTML = '';
+              $('#eco-sugerencia').textContent = 'Eligió ' + items[i].sku;
+            });
+          });
+        })
+        .catch(function () {
+          lista.innerHTML = '<li class="pista" data-test="sugerencias-error">' +
+            'Hay que iniciar sesión en el portal para que el autocompletado consulte la API.</li>';
+        });
+    }, 300);
+  });
+
+  /* 22 · carga perezosa */
+  (function () {
+    var caja = $('#lista-infinita'), total = 0;
+    function agregar(n) {
+      var html = '';
+      for (var i = 0; i < n; i++) {
+        total++;
+        html += '<p data-test="fila-infinita-' + total + '">Elemento ' + total + '</p>';
+      }
+      caja.insertAdjacentHTML('beforeend', html);
+      $('#contador-infinito').textContent = total + ' elementos cargados';
+    }
+    agregar(10);
+    caja.addEventListener('scroll', function () {
+      if (caja.scrollTop + caja.clientHeight >= caja.scrollHeight - 6 && total < 60) agregar(5);
+    });
+  })();
+
+  /* 23 · tabla editable */
+  (function () {
+    var filas = [
+      { producto: 'Arroz 1 kg', cantidad: 12 },
+      { producto: 'Leche 1 L', cantidad: 5 },
+      { producto: 'Café 500 g', cantidad: 20 }
+    ];
+    var desc = false, campo = null;
+    function pintar() {
+      $('#cuerpo-editable').innerHTML = filas.map(function (f, i) {
+        return '<tr data-test="editable-' + i + '">' +
+          '<td data-test="editable-producto-' + i + '">' + Anden.esc(f.producto) + '</td>' +
+          '<td class="num"><input type="number" value="' + f.cantidad + '" min="0" ' +
+            'style="width:86px;text-align:right" data-test="editable-cantidad-' + i + '"></td>' +
+          '<td><button class="mini primario" data-guardar="' + i + '" ' +
+            'data-test="editable-guardar-' + i + '">Guardar</button></td></tr>';
+      }).join('');
+      $('#cuerpo-editable').querySelectorAll('[data-guardar]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var i = Number(b.dataset.guardar);
+          var v = Number(document.querySelector('[data-test="editable-cantidad-' + i + '"]').value);
+          filas[i].cantidad = v;
+          $('#eco-editable').textContent = filas[i].producto + ' quedó en ' + v + ' unidades.';
+          Anden.toast('Fila guardada', 'ok', 2000);
+        });
+      });
+    }
+    document.querySelectorAll('[data-test="tabla-editable"] th[data-ordenar]').forEach(function (th) {
+      th.addEventListener('click', function () {
+        var c = th.dataset.ordenar;
+        desc = campo === c ? !desc : false;
+        campo = c;
+        filas.sort(function (a, b) {
+          return (a[c] > b[c] ? 1 : a[c] < b[c] ? -1 : 0) * (desc ? -1 : 1);
+        });
+        document.querySelectorAll('[data-test="tabla-editable"] th[data-ordenar]')
+          .forEach(function (o) { o.removeAttribute('aria-sort'); });
+        th.setAttribute('aria-sort', desc ? 'descending' : 'ascending');
+        pintar();
+      });
+    });
+    pintar();
+  })();
+})();
+</script>
+</body>
+</html>

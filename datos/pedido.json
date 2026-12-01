@@ -1,0 +1,43 @@
+{
+  "descripcion": "Datos del flujo crítico «Armar pedido». Los esperados salen de las reglas del negocio: total = monto − descuento + envío; envío ₡2 500 salvo cupón con envío gratis o monto ≥ ₡30 000.",
+  "usuario": { "usuario": "usuario_qa", "clave": "Qa#2026" },
+
+  "flujo_con_cupon": {
+    "id": "P01",
+    "proposito": "Pedido completo con DESC20: 20 % de descuento y envío gratis por el cupón",
+    "productos": [
+      { "sku": "arroz-1kg", "cantidad": 10 },
+      { "sku": "acetaminofen-500", "cantidad": 5 }
+    ],
+    "envio": "normal",
+    "cupon": "DESC20",
+    "mensaje_cupon": "Cupón DESC20 aplicado: 20 % de descuento.",
+    "entrega": {
+      "direccion": "San José, Montes de Oca, San Pedro, 100 m este de la iglesia",
+      "telefono": "8888-1234"
+    },
+    "esperado": { "articulos": 15, "monto": 26500, "descuento": 5300, "envio": 0, "total": 21200 }
+  },
+
+  "cupon_vencido": {
+    "id": "P02",
+    "proposito": "VIEJO10 está vencido: el portal muestra el código del rechazo y no descuenta nada",
+    "productos": [{ "sku": "arroz-1kg", "cantidad": 10 }],
+    "envio": "normal",
+    "cupon": "VIEJO10",
+    "mensaje_cupon": "CUPON_VENCIDO: El cupón venció el 2025-12-31.",
+    "esperado": { "monto": 15000, "descuento": 0, "envio": 2500, "total": 17500 }
+  },
+
+  "entrega_incompleta": {
+    "id": "P03",
+    "proposito": "Sin dirección y con teléfono corto el paso 2 no avanza y marca los dos campos",
+    "productos": [{ "sku": "leche-1l", "cantidad": 2 }],
+    "entrega": { "direccion": "", "telefono": "123" },
+    "esperado": {
+      "error_direccion": "La dirección de entrega es obligatoria.",
+      "error_telefono": "El teléfono debe tener al menos 8 dígitos.",
+      "toast": "Complete los datos de entrega"
+    }
+  }
+}

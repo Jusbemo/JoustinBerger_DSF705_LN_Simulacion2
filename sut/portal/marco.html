@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contenido embebido · Andén</title>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body style="background:#fff">
+<main style="padding:16px;max-width:none">
+  <h3 data-test="titulo-marco">Contenido dentro del iframe</h3>
+  <p class="pista">Esta página vive en otro documento. Desde la página contenedora hay que entrar con
+     <code>frame_locator("[data-test='marco']")</code>.</p>
+  <div class="campo" style="max-width:300px">
+    <label for="dato-marco">Dato del marco</label>
+    <input type="text" id="dato-marco" placeholder="Escriba aquí dentro" data-test="campo-marco">
+  </div>
+  <div class="acciones">
+    <button class="primario mini" id="btn-marco" data-test="btn-marco">Confirmar desde el marco</button>
+  </div>
+  <p id="eco-marco" class="pista" data-test="eco-marco">Sin confirmar.</p>
+</main>
+<script>
+document.getElementById('btn-marco').addEventListener('click', function () {
+  var v = document.getElementById('dato-marco').value || '(vacío)';
+  document.getElementById('eco-marco').textContent = 'Confirmado desde el marco con: ' + v;
+});
+</script>
+</body>
+</html>

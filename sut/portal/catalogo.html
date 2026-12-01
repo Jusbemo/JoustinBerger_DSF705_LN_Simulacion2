@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo · Portal Andén</title>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<main>
+  <div class="cabecera-pagina">
+    <div>
+      <h1 data-test="titulo-pagina">Catálogo de productos</h1>
+      <p>Búsqueda, filtros, orden y paginación. El botón de borrar solo aparece si su rol tiene el
+         permiso <code>productos:borrar</code>.</p>
+    </div>
+    <div class="acciones">
+      <a class="boton primario" href="/producto.html" id="btn-nuevo"
+         data-test="btn-nuevo-producto">+ Nuevo producto</a>
+    </div>
+  </div>
+
+  <div id="zona-aviso"></div>
+
+  <div class="tarjeta">
+    <form id="form-filtros" data-test="form-filtros">
+      <div class="rejilla">
+        <div class="campo">
+          <label for="busqueda">Buscar por nombre o SKU</label>
+          <input type="search" id="busqueda" name="q" placeholder="arroz" data-test="filtro-busqueda">
+        </div>
+        <div class="campo">
+          <label for="categoria">Categoría</label>
+          <select id="categoria" name="categoria" data-test="filtro-categoria">
+            <option value="">Todas</option>
+            <option value="abarrotes">Abarrotes</option>
+            <option value="lacteos">Lácteos</option>
+            <option value="farmacia">Farmacia</option>
+            <option value="limpieza">Limpieza</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="estado">Estado</label>
+          <select id="estado" name="activo" data-test="filtro-estado">
+            <option value="">Todos</option>
+            <option value="true">Solo activos</option>
+            <option value="false">Solo inactivos</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="limite">Productos por página</label>
+          <select id="limite" name="limite" data-test="filtro-limite">
+            <option>3</option><option selected>5</option><option>10</option><option>25</option>
+          </select>
+        </div>
+      </div>
+      <div class="acciones">
+        <button type="submit" class="primario" data-test="btn-filtrar">Filtrar</button>
+        <button type="button" id="btn-limpiar" data-test="btn-limpiar">Limpiar filtros</button>
+        <span id="contador" class="pista" data-test="contador-resultados"></span>
+      </div>
+    </form>
+  </div>
+
+  <div class="tabla-contenedor">
+    <table id="tabla" data-test="tabla-productos">
+      <thead>
+        <tr>
+          <th data-ordenar="sku" data-test="col-sku">SKU</th>
+          <th data-ordenar="nombre" data-test="col-nombre">Nombre</th>
+          <th data-ordenar="categoria" data-test="col-categoria">Categoría</th>
+          <th class="num" data-ordenar="precio" data-test="col-precio">Precio</th>
+          <th class="num" data-ordenar="inventario" data-test="col-inventario">Inventario</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpo"><tr><td colspan="7" class="vacio-tabla" data-test="cargando">Cargando…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="acciones" style="margin-top:14px;justify-content:space-between">
+    <div class="acciones">
+      <button id="btn-anterior" data-test="btn-pagina-anterior" disabled>← Anterior</button>
+      <span data-test="indicador-pagina" id="indicador-pagina">Página 1 de 1</span>
+      <button id="btn-siguiente" data-test="btn-pagina-siguiente" disabled>Siguiente →</button>
+    </div>
+    <span id="total-general" class="pista" data-test="total-general"></span>
+  </div>
+</main>
+
+<footer class="pie"><span>Andén Lab · catálogo</span><span id="pie-rol"></span></footer>
+
+<script src="/app.js"></script>
+<script>
+(function () {
+  if (!Anden.proteger('productos:leer')) return;
+
+  var estado = { pagina: 1, orden: null, desc: false, total_paginas: 1 };
+  var cuerpo = document.getElementById('cuerpo');
+  var form = document.getElementById('form-filtros');
+
+  if (!Anden.puede('productos:crear')) document.getElementById('btn-nuevo').classList.add('oculto');
+  document.getElementById('pie-rol').textContent = 'Rol activo: ' + Anden.leerSesion().rol;
+
+  function construirConsulta() {
+    var p = new URLSearchParams();
+    var q = document.getElementById('busqueda').value.trim();
+    var cat = document.getElementById('categoria').value;
+    var act = document.getElementById('estado').value;
+    if (q) p.set('q', q);
+    if (cat) p.set('categoria', cat);
+    if (act) p.set('activo', act);
+    p.set('pagina', estado.pagina);
+    p.set('limite', document.getElementById('limite').value);
+    if (estado.orden) p.set('orden', (estado.desc ? '-' : '') + estado.orden);
+    return p.toString();
+  }
+
+  function cargar() {
+    cuerpo.innerHTML = '<tr><td colspan="7" class="vacio-tabla" data-test="cargando">Cargando…</td></tr>';
+    Anden.api('GET', '/productos?' + construirConsulta())
+      .then(function (r) { pintar(r.datos); })
+      .catch(function (err) {
+        cuerpo.innerHTML = '<tr><td colspan="7" class="vacio-tabla" data-test="error-tabla">' +
+          Anden.esc(err.message) + '</td></tr>';
+        if (err.estado === 401) setTimeout(Anden.salir, 1200);
+      });
+  }
+
+  function pintar(d) {
+    estado.total_paginas = d.total_paginas;
+    document.getElementById('contador').textContent =
+      d.total + ' producto' + (d.total === 1 ? '' : 's') + ' encontrado' + (d.total === 1 ? '' : 's');
+    document.getElementById('total-general').textContent =
+      'Mostrando ' + d.datos.length + ' de ' + d.total;
+    document.getElementById('indicador-pagina').textContent =
+      'Página ' + d.pagina + ' de ' + d.total_paginas;
+    document.getElementById('btn-anterior').disabled = d.pagina <= 1;
+    document.getElementById('btn-siguiente').disabled = d.pagina >= d.total_paginas;
+
+    if (!d.datos.length) {
+      cuerpo.innerHTML = '<tr><td colspan="7" class="vacio-tabla" data-test="sin-resultados">' +
+        'Ningún producto coincide con el filtro.</td></tr>';
+      return;
+    }
+    var puedeEditar = Anden.puede('productos:editar');
+    var puedeBorrar = Anden.puede('productos:borrar');
+
+    cuerpo.innerHTML = d.datos.map(function (p) {
+      var acciones = '';
+      if (puedeEditar) acciones += '<a class="boton mini" href="/producto.html?id=' + p.id +
+        '" data-test="editar-' + p.sku + '">Editar</a> ';
+      if (puedeBorrar) acciones += '<button class="mini peligro" data-borrar="' + p.id +
+        '" data-sku="' + p.sku + '" data-test="borrar-' + p.sku + '">Borrar</button>';
+      if (!acciones) acciones = '<span class="pista" data-test="sin-acciones-' + p.sku + '">Solo lectura</span>';
+
+      return '<tr data-test="fila-' + p.sku + '" data-id="' + p.id + '">' +
+        '<td><code data-test="sku-' + p.sku + '">' + Anden.esc(p.sku) + '</code></td>' +
+        '<td data-test="nombre-' + p.sku + '">' + Anden.esc(p.nombre) + '</td>' +
+        '<td>' + Anden.esc(p.categoria) + '</td>' +
+        '<td class="num" data-test="precio-' + p.sku + '">' + Anden.colones(p.precio) + '</td>' +
+        '<td class="num" data-test="inventario-' + p.sku + '">' + p.inventario + '</td>' +
+        '<td>' + (p.activo
+          ? '<span class="insignia ok" data-test="estado-' + p.sku + '">activo</span>'
+          : '<span class="insignia no" data-test="estado-' + p.sku + '">inactivo</span>') + '</td>' +
+        '<td>' + acciones + '</td></tr>';
+    }).join('');
+
+    cuerpo.querySelectorAll('[data-borrar]').forEach(function (b) {
+      b.addEventListener('click', function () { borrar(b.dataset.borrar, b.dataset.sku); });
+    });
+  }
+
+  function borrar(id, sku) {
+    Anden.confirmar('Borrar producto',
+      'El producto ' + sku + ' se va a eliminar del catálogo. Esta acción no se puede deshacer.',
+      'Sí, borrar')
+      .then(function (ok) {
+        if (!ok) return;
+        Anden.api('DELETE', '/productos/' + id)
+          .then(function () {
+            Anden.toast('Producto ' + sku + ' eliminado', 'ok');
+            cargar();
+          })
+          .catch(function (err) {
+            Anden.avisar('#zona-aviso', 'error', 'No se pudo borrar', err.message);
+            Anden.toast('No se pudo borrar: ' + err.codigo, 'error');
+          });
+      });
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); estado.pagina = 1; cargar(); });
+  document.getElementById('btn-limpiar').addEventListener('click', function () {
+    form.reset(); estado.pagina = 1; estado.orden = null;
+    document.querySelectorAll('th[data-ordenar]').forEach(function (t) { t.removeAttribute('aria-sort'); });
+    cargar();
+  });
+  document.getElementById('limite').addEventListener('change', function () { estado.pagina = 1; cargar(); });
+  document.getElementById('btn-anterior').addEventListener('click', function () {
+    if (estado.pagina > 1) { estado.pagina--; cargar(); }
+  });
+  document.getElementById('btn-siguiente').addEventListener('click', function () {
+    if (estado.pagina < estado.total_paginas) { estado.pagina++; cargar(); }
+  });
+  document.querySelectorAll('th[data-ordenar]').forEach(function (th) {
+    th.addEventListener('click', function () {
+      var campo = th.dataset.ordenar;
+      estado.desc = estado.orden === campo ? !estado.desc : false;
+      estado.orden = campo;
+      document.querySelectorAll('th[data-ordenar]').forEach(function (o) { o.removeAttribute('aria-sort'); });
+      th.setAttribute('aria-sort', estado.desc ? 'descending' : 'ascending');
+      estado.pagina = 1;
+      cargar();
+    });
+  });
+
+  cargar();
+})();
+</script>
+</body>
+</html>

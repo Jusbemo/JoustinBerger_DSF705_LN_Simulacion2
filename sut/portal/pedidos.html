@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedidos · Portal Andén</title>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<main>
+  <div class="cabecera-pagina">
+    <div>
+      <h1 data-test="titulo-pagina">Pedidos</h1>
+      <p>Tabla con filtros, selección de filas, detalle en ventana modal y cambio de estado con la
+         máquina de transiciones del negocio: creado → confirmado → enviado → entregado.</p>
+    </div>
+    <div class="acciones">
+      <button id="btn-recargar" data-test="btn-recargar">Recargar</button>
+    </div>
+  </div>
+
+  <div id="zona-aviso"></div>
+
+  <div class="tarjeta">
+    <div class="rejilla">
+      <div class="campo">
+        <label for="filtro-estado">Estado</label>
+        <select id="filtro-estado" data-test="filtro-estado">
+          <option value="">Todos</option>
+          <option value="creado">Creado</option>
+          <option value="confirmado">Confirmado</option>
+          <option value="enviado">Enviado</option>
+          <option value="entregado">Entregado</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="filtro-usuario">Usuario que lo creó</label>
+        <input type="text" id="filtro-usuario" placeholder="usuario_qa" data-test="filtro-usuario">
+      </div>
+    </div>
+    <div class="acciones">
+      <button class="primario" id="btn-filtrar" data-test="btn-filtrar">Aplicar filtros</button>
+      <button id="btn-limpiar" data-test="btn-limpiar">Limpiar</button>
+      <span id="contador" class="pista" data-test="contador-pedidos"></span>
+    </div>
+  </div>
+
+  <div class="tabla-contenedor">
+    <table data-test="tabla-pedidos">
+      <thead><tr>
+        <th style="width:34px"><input type="checkbox" id="marcar-todos" data-test="marcar-todos"
+            aria-label="Seleccionar todos los pedidos"></th>
+        <th>Pedido</th><th>Usuario</th><th class="num">Artículos</th><th class="num">Total</th>
+        <th>Cupón</th><th>Estado</th><th>Creado</th><th>Acciones</th>
+      </tr></thead>
+      <tbody id="cuerpo"><tr><td colspan="9" class="vacio-tabla" data-test="cargando">Cargando…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="acciones" style="margin-top:14px">
+    <span data-test="seleccionados" id="seleccionados">0 pedidos seleccionados</span>
+    <button id="btn-borrar-sel" class="peligro mini oculto" data-test="btn-borrar-seleccionados">
+      Borrar los seleccionados</button>
+  </div>
+</main>
+
+<footer class="pie"><span>Andén Lab · pedidos</span></footer>
+
+<script src="/app.js"></script>
+<script>
+(function () {
+  if (!Anden.proteger('pedidos:leer')) return;
+
+  var TRANSICIONES = {
+    creado: ['confirmado', 'cancelado'],
+    confirmado: ['enviado', 'cancelado'],
+    enviado: ['entregado'],
+    entregado: [], cancelado: []
+  };
+  var ESTILO = { creado: 'espera', confirmado: 'neutro', enviado: 'neutro',
+                 entregado: 'ok', cancelado: 'no' };
+
+  var puedeEstado = Anden.puede('pedidos:estado');
+  var puedeBorrar = Anden.puede('pedidos:borrar');
+  var pedidos = [];
+
+  function cargar() {
+    var p = new URLSearchParams();
+    var e = document.getElementById('filtro-estado').value;
+    var u = document.getElementById('filtro-usuario').value.trim();
+    if (e) p.set('estado', e);
+    if (u) p.set('usuario', u);
+    p.set('limite', '100');
+    Anden.api('GET', '/pedidos?' + p.toString()).then(function (r) {
+      pedidos = r.datos.datos;
+      pintar();
+      document.getElementById('contador').textContent =
+        r.datos.total + ' pedido' + (r.datos.total === 1 ? '' : 's');
+    }).catch(function (err) {
+      document.getElementById('cuerpo').innerHTML =
+        '<tr><td colspan="9" class="vacio-tabla" data-test="error-tabla">' + Anden.esc(err.message) + '</td></tr>';
+    });
+  }
+
+  function pintar() {
+    var cuerpo = document.getElementById('cuerpo');
+    if (!pedidos.length) {
+      cuerpo.innerHTML = '<tr><td colspan="9" class="vacio-tabla" data-test="sin-pedidos">Ningún pedido coincide.</td></tr>';
+      actualizarSeleccion();
+      return;
+    }
+    cuerpo.innerHTML = pedidos.map(function (p) {
+      var arts = p.items.reduce(function (a, i) { return a + i.cantidad; }, 0);
+      var siguientes = TRANSICIONES[p.estado] || [];
+      var acciones = '<button class="mini" data-ver="' + p.id + '" data-test="ver-' + p.id + '">Ver</button> ';
+      if (puedeEstado && siguientes.length) {
+        acciones += '<select class="mini" data-estado="' + p.id + '" data-test="estado-sel-' + p.id + '" ' +
+          'style="width:auto;display:inline-block;padding:4px 7px;font-size:12.5px">' +
+          '<option value="">Cambiar a…</option>' +
+          siguientes.map(function (s) { return '<option value="' + s + '">' + s + '</option>'; }).join('') +
+          '</select> ';
+      }
+      if (puedeBorrar) acciones += '<button class="mini peligro" data-borrar="' + p.id +
+        '" data-test="borrar-' + p.id + '">Borrar</button>';
+      return '<tr data-test="fila-' + p.id + '" data-id="' + p.id + '">' +
+        '<td><input type="checkbox" data-sel="' + p.id + '" data-test="sel-' + p.id +
+          '" aria-label="Seleccionar ' + p.id + '"></td>' +
+        '<td><code data-test="id-' + p.id + '">' + p.id + '</code></td>' +
+        '<td>' + Anden.esc(p.usuario) + '</td>' +
+        '<td class="num">' + arts + '</td>' +
+        '<td class="num" data-test="total-' + p.id + '">' + Anden.colones(p.total) + '</td>' +
+        '<td>' + (p.cupon ? '<code>' + Anden.esc(p.cupon) + '</code>' : '—') + '</td>' +
+        '<td><span class="insignia ' + (ESTILO[p.estado] || 'neutro') + '" data-test="estado-' + p.id + '">' +
+          p.estado + '</span></td>' +
+        '<td>' + Anden.fecha(p.creado_en) + '</td>' +
+        '<td>' + acciones + '</td></tr>';
+    }).join('');
+
+    cuerpo.querySelectorAll('[data-ver]').forEach(function (b) {
+      b.addEventListener('click', function () { verDetalle(b.dataset.ver); });
+    });
+    cuerpo.querySelectorAll('[data-estado]').forEach(function (s) {
+      s.addEventListener('change', function () {
+        if (!s.value) return;
+        cambiarEstado(s.dataset.estado, s.value);
+      });
+    });
+    cuerpo.querySelectorAll('[data-borrar]').forEach(function (b) {
+      b.addEventListener('click', function () { borrar([b.dataset.borrar]); });
+    });
+    cuerpo.querySelectorAll('[data-sel]').forEach(function (c) {
+      c.addEventListener('change', function () {
+        c.closest('tr').setAttribute('aria-selected', c.checked ? 'true' : 'false');
+        actualizarSeleccion();
+      });
+    });
+    actualizarSeleccion();
+  }
+
+  function seleccionados() {
+    return Array.from(document.querySelectorAll('[data-sel]:checked')).map(function (c) { return c.dataset.sel; });
+  }
+  function actualizarSeleccion() {
+    var n = seleccionados().length;
+    document.getElementById('seleccionados').textContent =
+      n + ' pedido' + (n === 1 ? '' : 's') + ' seleccionado' + (n === 1 ? '' : 's');
+    var btn = document.getElementById('btn-borrar-sel');
+    btn.classList.toggle('oculto', !(puedeBorrar && n > 0));
+  }
+
+  function verDetalle(id) {
+    var p = pedidos.find(function (x) { return x.id === id; });
+    if (!p) return;
+    var velo = document.createElement('div');
+    velo.className = 'velo';
+    velo.setAttribute('data-test', 'modal-detalle');
+    velo.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-det">' +
+      '<h2 id="t-det" data-test="detalle-id">' + p.id + '</h2>' +
+      '<p class="pista">Creado por ' + Anden.esc(p.usuario) + ' el ' + Anden.fecha(p.creado_en) + '</p>' +
+      '<div class="tabla-contenedor" style="margin:14px 0"><table><thead><tr><th>SKU</th>' +
+      '<th class="num">Cant.</th><th class="num">Precio</th><th class="num">Subtotal</th></tr></thead><tbody>' +
+      p.items.map(function (i) {
+        return '<tr data-test="det-' + i.sku + '"><td><code>' + Anden.esc(i.sku) + '</code></td>' +
+          '<td class="num">' + i.cantidad + '</td><td class="num">' + Anden.colones(i.precio_unitario) + '</td>' +
+          '<td class="num">' + Anden.colones(i.subtotal) + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<div class="resumen">' +
+        '<div class="linea-resumen"><span>Monto</span><span data-test="det-monto">' + Anden.colones(p.monto) + '</span></div>' +
+        '<div class="linea-resumen"><span>Descuento</span><span data-test="det-descuento">' + Anden.colones(p.descuento) + '</span></div>' +
+        '<div class="linea-resumen"><span>Envío</span><span data-test="det-envio">' + Anden.colones(p.costo_envio) + '</span></div>' +
+        '<div class="linea-resumen total"><span>Total</span><span data-test="det-total">' + Anden.colones(p.total) + '</span></div>' +
+      '</div>' +
+      '<div class="acciones"><button data-test="btn-cerrar-detalle">Cerrar</button></div></div>';
+    document.body.appendChild(velo);
+    var cerrar = function () { if (velo.parentNode) velo.parentNode.removeChild(velo); };
+    velo.querySelector('[data-test="btn-cerrar-detalle"]').addEventListener('click', cerrar);
+    velo.addEventListener('click', function (e) { if (e.target === velo) cerrar(); });
+    document.addEventListener('keydown', function f(e) {
+      if (e.key === 'Escape') { document.removeEventListener('keydown', f); cerrar(); }
+    });
+  }
+
+  function cambiarEstado(id, estado) {
+    Anden.api('PUT', '/pedidos/' + id + '/estado', { estado: estado })
+      .then(function (r) {
+        Anden.toast(id + ' pasó a ' + r.datos.estado, 'ok');
+        cargar();
+      })
+      .catch(function (err) {
+        Anden.avisar('#zona-aviso', 'error', 'No se pudo cambiar el estado', err.message);
+        cargar();
+      });
+  }
+
+  function borrar(ids) {
+    Anden.confirmar('Borrar pedidos',
+      'Se van a eliminar ' + ids.length + ' pedido(s): ' + ids.join(', ') + '.', 'Sí, borrar')
+      .then(function (ok) {
+        if (!ok) return;
+        Promise.all(ids.map(function (id) { return Anden.api('DELETE', '/pedidos/' + id); }))
+          .then(function () { Anden.toast(ids.length + ' pedido(s) eliminado(s)', 'ok'); cargar(); })
+          .catch(function (e) { Anden.avisar('#zona-aviso', 'error', 'No se pudo borrar', e.message); cargar(); });
+      });
+  }
+
+  document.getElementById('marcar-todos').addEventListener('change', function (e) {
+    document.querySelectorAll('[data-sel]').forEach(function (c) {
+      c.checked = e.target.checked;
+      c.closest('tr').setAttribute('aria-selected', c.checked ? 'true' : 'false');
+    });
+    actualizarSeleccion();
+  });
+  document.getElementById('btn-borrar-sel').addEventListener('click', function () { borrar(seleccionados()); });
+  document.getElementById('btn-filtrar').addEventListener('click', cargar);
+  document.getElementById('btn-recargar').addEventListener('click', cargar);
+  document.getElementById('btn-limpiar').addEventListener('click', function () {
+    document.getElementById('filtro-estado').value = '';
+    document.getElementById('filtro-usuario').value = '';
+    cargar();
+  });
+
+  cargar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitácora · Portal Andén</title>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<main>
+  <div class="cabecera-pagina">
+    <div>
+      <h1 data-test="titulo-pagina">Bitácora de auditoría</h1>
+      <p>Pantalla exclusiva del rol <code>auditor</code> y del <code>super_admin</code>. Cada acción que
+         modifica algo deja una línea aquí, incluidos los intentos rechazados por falta de permiso.</p>
+    </div>
+    <div class="acciones">
+      <button id="btn-exportar" data-test="btn-exportar">Exportar a CSV</button>
+      <button id="btn-recargar" data-test="btn-recargar">Recargar</button>
+    </div>
+  </div>
+
+  <div id="zona-aviso"></div>
+
+  <div class="tarjeta">
+    <div class="rejilla">
+      <div class="campo">
+        <label for="f-usuario">Usuario</label>
+        <input type="text" id="f-usuario" placeholder="admin_qa" data-test="filtro-usuario">
+      </div>
+      <div class="campo">
+        <label for="f-accion">Acción (prefijo)</label>
+        <select id="f-accion" data-test="filtro-accion">
+          <option value="">Todas</option>
+          <option value="auth">auth · sesiones</option>
+          <option value="producto">producto</option>
+          <option value="cupon">cupon</option>
+          <option value="pedido">pedido</option>
+          <option value="usuario">usuario</option>
+          <option value="config">config</option>
+          <option value="permiso">permiso · intentos rechazados</option>
+          <option value="bitacora">bitacora</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="f-limite">Líneas por página</label>
+        <select id="f-limite" data-test="filtro-limite">
+          <option>10</option><option selected>25</option><option>50</option><option>100</option>
+        </select>
+      </div>
+    </div>
+    <div class="acciones">
+      <button class="primario" id="btn-filtrar" data-test="btn-filtrar">Filtrar</button>
+      <button id="btn-limpiar" data-test="btn-limpiar">Limpiar</button>
+      <span id="contador" class="pista" data-test="contador-bitacora"></span>
+    </div>
+  </div>
+
+  <div class="tabla-contenedor">
+    <table data-test="tabla-bitacora">
+      <thead><tr><th>ID</th><th>Fecha y hora</th><th>Usuario</th><th>Rol</th><th>Acción</th>
+        <th>Recurso</th><th>Detalle</th></tr></thead>
+      <tbody id="cuerpo"><tr><td colspan="7" class="vacio-tabla" data-test="cargando">Cargando…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="acciones" style="margin-top:14px">
+    <button id="btn-ant" data-test="btn-pagina-anterior" disabled>← Anterior</button>
+    <span id="indicador" data-test="indicador-pagina">Página 1 de 1</span>
+    <button id="btn-sig" data-test="btn-pagina-siguiente" disabled>Siguiente →</button>
+  </div>
+</main>
+
+<footer class="pie"><span>Andén Lab · bitácora</span></footer>
+
+<script src="/app.js"></script>
+<script>
+(function () {
+  if (!Anden.proteger('bitacora:leer')) return;
+  var pagina = 1, totalPaginas = 1;
+
+  var COLOR = { 'permiso.denegado': 'no', 'auth.fallido': 'no', 'auth.bloqueado': 'no',
+                'auth.login': 'ok', 'auth.logout': 'neutro' };
+
+  function cargar() {
+    var p = new URLSearchParams();
+    var u = document.getElementById('f-usuario').value.trim();
+    var a = document.getElementById('f-accion').value;
+    if (u) p.set('usuario', u);
+    if (a) p.set('accion', a);
+    p.set('pagina', pagina);
+    p.set('limite', document.getElementById('f-limite').value);
+    Anden.api('GET', '/bitacora?' + p.toString()).then(function (r) {
+      var d = r.datos;
+      totalPaginas = d.total_paginas;
+      document.getElementById('contador').textContent = d.total + ' líneas registradas';
+      document.getElementById('indicador').textContent = 'Página ' + d.pagina + ' de ' + d.total_paginas;
+      document.getElementById('btn-ant').disabled = d.pagina <= 1;
+      document.getElementById('btn-sig').disabled = d.pagina >= d.total_paginas;
+      var cuerpo = document.getElementById('cuerpo');
+      if (!d.datos.length) {
+        cuerpo.innerHTML = '<tr><td colspan="7" class="vacio-tabla" data-test="sin-lineas">Ninguna línea coincide.</td></tr>';
+        return;
+      }
+      cuerpo.innerHTML = d.datos.map(function (b) {
+        return '<tr data-test="linea-' + b.id + '">' +
+          '<td><code>' + b.id + '</code></td>' +
+          '<td>' + Anden.fecha(b.ts) + '</td>' +
+          '<td data-test="usuario-' + b.id + '">' + Anden.esc(b.usuario) + '</td>' +
+          '<td><span class="insignia neutro">' + Anden.esc(b.rol) + '</span></td>' +
+          '<td><span class="insignia ' + (COLOR[b.accion] || 'neutro') + '" data-test="accion-' + b.id + '">' +
+            Anden.esc(b.accion) + '</span></td>' +
+          '<td><code>' + Anden.esc(b.recurso) + '</code></td>' +
+          '<td>' + Anden.esc(b.detalle) + '</td></tr>';
+      }).join('');
+    }).catch(function (err) {
+      document.getElementById('cuerpo').innerHTML =
+        '<tr><td colspan="7" class="vacio-tabla" data-test="error-tabla">' + Anden.esc(err.message) + '</td></tr>';
+    });
+  }
+
+  document.getElementById('btn-filtrar').addEventListener('click', function () { pagina = 1; cargar(); });
+  document.getElementById('btn-recargar').addEventListener('click', cargar);
+  document.getElementById('btn-limpiar').addEventListener('click', function () {
+    document.getElementById('f-usuario').value = '';
+    document.getElementById('f-accion').value = '';
+    pagina = 1; cargar();
+  });
+  document.getElementById('f-limite').addEventListener('change', function () { pagina = 1; cargar(); });
+  document.getElementById('btn-ant').addEventListener('click', function () { if (pagina > 1) { pagina--; cargar(); } });
+  document.getElementById('btn-sig').addEventListener('click', function () { if (pagina < totalPaginas) { pagina++; cargar(); } });
+
+  document.getElementById('btn-exportar').addEventListener('click', function () {
+    var s = Anden.leerSesion();
+    fetch('/api/v1/bitacora/exportar', { headers: { Authorization: 'Bearer ' + s.token } })
+      .then(function (r) {
+        if (!r.ok) throw new Error('No se pudo exportar (HTTP ' + r.status + ')');
+        return r.text();
+      })
+      .then(function (csv) {
+        var url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'bitacora-anden.csv';
+        a.setAttribute('data-test', 'enlace-descarga');
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+        Anden.toast('Bitácora exportada', 'ok');
+      })
+      .catch(function (e) { Anden.avisar('#zona-aviso', 'error', 'Exportación fallida', e.message); });
+  });
+
+  cargar();
+})();
+</script>
+</body>
+</html>

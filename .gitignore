@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+# Bitácora de JMeter de cada corrida (pesada y sin valor de evidencia)
+rendimiento/resultados/*/jmeter.log

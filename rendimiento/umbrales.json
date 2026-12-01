@@ -1,0 +1,8 @@
+{
+  "p95_ms_max": 800,
+  "error_pct_max": 1.0,
+  "validaciones_por_s_min": 1.375,
+  "niveles_con_throughput": [50, 100],
+  "transaccion_validar": "03 Validar cupon",
+  "prefijo_transacciones": ["01", "02", "03", "04"]
+}

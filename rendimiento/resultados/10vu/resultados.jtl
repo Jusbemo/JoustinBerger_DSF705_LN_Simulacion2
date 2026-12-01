@@ -1,0 +1,1004 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+2026/11/30 16:49:05.180,41,00 Setup - login admin,200,OK,"00 · Preparación (reinicio, producto, cupón y cuentas) 1-1",text,true,,1129,293,1,1,http://localhost:3000/api/v1/auth/login,35,0,27
+2026/11/30 16:49:05.266,2,00 Setup - reiniciar ambiente,200,OK,"00 · Preparación (reinicio, producto, cupón y cuentas) 1-1",text,true,,651,288,1,1,http://localhost:3000/api/v1/admin/reiniciar,2,0,0
+2026/11/30 16:49:05.269,1,00 Setup - crear producto de campana,201,Created,"00 · Preparación (reinicio, producto, cupón y cuentas) 1-1",text,true,,749,410,1,1,http://localhost:3000/api/v1/productos,1,0,0
+2026/11/30 16:49:05.271,2,00 Setup - crear cupon de campana,201,Created,"00 · Preparación (reinicio, producto, cupón y cuentas) 1-1",text,true,,790,397,1,1,http://localhost:3000/api/v1/cupones,2,0,0
+2026/11/30 16:49:05.274,1,00 Setup - crear cuenta de cliente,201,Created,"00 · Preparación (reinicio, producto, cupón y cuentas) 1-1",text,true,,723,389,1,1,http://localhost:3000/api/v1/usuarios,1,0,0
+2026/11/30 16:49:05.276,1,00 Setup - crear cuenta de cliente,201,Created,"00 · Preparación (reinicio, producto, cupón y cuentas) 1-1",text,true,,723,389,1,1,http://localhost:3000/api/v1/usuarios,1,0,0
+2026/11/30 16:49:05.277,2,00 Setup - crear cuenta de cliente,201,Created,"00 · Preparación (reinicio, producto, cupón y cuentas) 1-1",text,true,,723,389,1,1,http://localhost:3000/api/v1/usuarios,2,0,0
+2026/11/30 16:49:05.280,1,00 Setup - crear cuenta de cliente,201,Created,"00 · Preparación (reinicio, producto, cupón y cuentas) 1-1",text,true,,723,389,1,1,http://localhost:3000/api/v1/usuarios,1,0,0
+2026/11/30 16:49:05.282,1,00 Setup - crear cuenta de cliente,201,Created,"00 · Preparación (reinicio, producto, cupón y cuentas) 1-1",text,true,,723,389,1,1,http://localhost:3000/api/v1/usuarios,1,0,0
+2026/11/30 16:49:05.284,1,00 Setup - crear cuenta de cliente,201,Created,"00 · Preparación (reinicio, producto, cupón y cuentas) 1-1",text,true,,723,389,1,1,http://localhost:3000/api/v1/usuarios,1,0,0
+2026/11/30 16:49:05.286,1,00 Setup - crear cuenta de cliente,201,Created,"00 · Preparación (reinicio, producto, cupón y cuentas) 1-1",text,true,,723,389,1,1,http://localhost:3000/api/v1/usuarios,1,0,0
+2026/11/30 16:49:05.288,1,00 Setup - crear cuenta de cliente,201,Created,"00 · Preparación (reinicio, producto, cupón y cuentas) 1-1",text,true,,723,389,1,1,http://localhost:3000/api/v1/usuarios,1,0,0
+2026/11/30 16:49:05.290,1,00 Setup - crear cuenta de cliente,201,Created,"00 · Preparación (reinicio, producto, cupón y cuentas) 1-1",text,true,,723,389,1,1,http://localhost:3000/api/v1/usuarios,1,0,0
+2026/11/30 16:49:05.291,1,00 Setup - crear cuenta de cliente,201,Created,"00 · Preparación (reinicio, producto, cupón y cuentas) 1-1",text,true,,725,390,1,1,http://localhost:3000/api/v1/usuarios,1,0,0
+2026/11/30 16:49:05.313,4,01 Login,200,OK,Clientes de la campaña 1-1,text,true,,964,286,1,1,http://localhost:3000/api/v1/auth/login,4,0,2
+2026/11/30 16:49:06.317,4,01 Login,200,OK,Clientes de la campaña 1-2,text,true,,964,286,2,2,http://localhost:3000/api/v1/auth/login,4,0,2
+2026/11/30 16:49:07.314,3,01 Login,200,OK,Clientes de la campaña 1-3,text,true,,964,286,3,3,http://localhost:3000/api/v1/auth/login,3,0,1
+2026/11/30 16:49:08.313,2,01 Login,200,OK,Clientes de la campaña 1-4,text,true,,964,286,4,4,http://localhost:3000/api/v1/auth/login,2,0,1
+2026/11/30 16:49:08.478,2,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1821,285,4,4,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:09.114,2,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1821,285,4,4,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:09.312,2,01 Login,200,OK,Clientes de la campaña 1-5,text,true,,964,286,5,5,http://localhost:3000/api/v1/auth/login,2,0,1
+2026/11/30 16:49:10.315,4,01 Login,200,OK,Clientes de la campaña 1-6,text,true,,964,286,6,6,http://localhost:3000/api/v1/auth/login,4,0,2
+2026/11/30 16:49:10.720,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,6,6,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:10.786,2,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1821,285,6,6,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:11.312,3,01 Login,200,OK,Clientes de la campaña 1-7,text,true,,964,286,7,7,http://localhost:3000/api/v1/auth/login,3,0,2
+2026/11/30 16:49:11.404,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1821,285,7,7,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:11.438,2,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1821,285,7,7,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:12.313,4,01 Login,200,OK,Clientes de la campaña 1-8,text,true,,964,286,8,8,http://localhost:3000/api/v1/auth/login,4,0,2
+2026/11/30 16:49:12.983,3,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,8,8,http://localhost:3000/api/v1/cupones/validar,3,0,0
+2026/11/30 16:49:13.151,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,8,8,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:49:13.312,3,01 Login,200,OK,Clientes de la campaña 1-9,text,true,,964,286,9,9,http://localhost:3000/api/v1/auth/login,3,0,2
+2026/11/30 16:49:13.326,2,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,9,9,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:13.623,2,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,9,9,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:13.644,2,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,9,9,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:14.116,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,9,9,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:14.314,4,01 Login,200,OK,Clientes de la campaña 1-10,text,true,,965,287,10,10,http://localhost:3000/api/v1/auth/login,4,0,2
+2026/11/30 16:49:14.417,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:14.860,3,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,3,0,0
+2026/11/30 16:49:15.528,3,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,0
+2026/11/30 16:49:15.615,2,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:16.100,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:16.245,2,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:16.500,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:16.526,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:16.575,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:49:16.650,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:16.704,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:17.376,4,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,4,0,0
+2026/11/30 16:49:19.022,3,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,0
+2026/11/30 16:49:19.134,2,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:19.156,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:19.197,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:19.476,7,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,6,0,0
+2026/11/30 16:49:19.491,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:19.506,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:49:19.711,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:20.038,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:20.075,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:49:21.306,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:21.671,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:49:21.783,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:22.153,2,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:22.164,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:22.509,3,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,3,0,0
+2026/11/30 16:49:22.745,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:23.068,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:23.467,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:23.488,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:24.410,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:49:24.700,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:49:24.928,3,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,3,0,0
+2026/11/30 16:49:25.266,2,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:25.311,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:25.802,2,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:25.824,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:26.043,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:26.322,2,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:26.654,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:49:27.613,3,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:27.848,2,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:27.945,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:28.103,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:49:28.115,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:28.552,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:28.682,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:28.902,8,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,6,0,0
+2026/11/30 16:49:29.640,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:29.913,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:30.138,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:49:30.229,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:31.045,2,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:31.065,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:31.373,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:31.572,2,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:31.989,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:32.301,2,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:32.370,2,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:32.382,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:32.444,1,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:33.375,2,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:33.418,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:33.737,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:49:35.002,2,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:35.014,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:35.087,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:35.146,2,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:35.470,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:35.949,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:36.165,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:36.207,2,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:36.275,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:37.072,2,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:37.710,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:37.909,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:38.362,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:38.671,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:38.745,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:38.800,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:38.961,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:39.147,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:49:40.080,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:41.022,1,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:41.434,2,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:41.592,3,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,3,0,0
+2026/11/30 16:49:41.632,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:41.662,1,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:41.677,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:41.754,4,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,4,0,0
+2026/11/30 16:49:42.347,2,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:42.669,5,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,5,0,0
+2026/11/30 16:49:42.969,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:49:43.165,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:49:43.719,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:44.338,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:44.393,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:44.417,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:49:44.595,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:45.032,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:45.066,2,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:45.175,3,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:45.852,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:46.443,2,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:46.460,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:47.065,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:47.121,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:47.204,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:49:47.241,1,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:48.477,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:48.523,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:48.839,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:49.006,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:49.573,1,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:49.952,1,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:50.544,2,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:50.581,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:49:50.887,2,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:50.944,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:51.030,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:49:51.941,2,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:52.181,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:49:52.325,3,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:52.419,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:49:52.556,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:52.943,2,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:53.237,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:53.392,2,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:54.321,3,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,0
+2026/11/30 16:49:54.549,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:54.706,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:54.810,2,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:54.980,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:55.447,2,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:55.950,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:56.193,3,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:56.369,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:49:56.639,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:56.927,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:49:57.231,2,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:58.054,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:58.316,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:58.694,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:59.138,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:49:59.227,2,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:59.449,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:49:59.624,2,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:49:59.664,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:00.236,2,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:00.385,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:01.969,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:02.150,3,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,0
+2026/11/30 16:50:02.238,2,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:02.408,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:50:02.662,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:50:02.683,2,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:02.872,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:03.185,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:03.504,2,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:04.328,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:04.705,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:04.731,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:05.067,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:05.102,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:05.455,2,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:05.917,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:06.342,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:06.774,5,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,5,0,4
+2026/11/30 16:50:07.074,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:07.198,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:07.421,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,1
+2026/11/30 16:50:07.760,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:07.980,2,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:08.004,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:08.109,4,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,2
+2026/11/30 16:50:08.434,3,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,3,0,2
+2026/11/30 16:50:08.991,2,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:09.494,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:10.314,2,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:10.405,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:10.828,2,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:10.897,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:10.975,4,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,4,0,3
+2026/11/30 16:50:11.223,2,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:11.544,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,2
+2026/11/30 16:50:11.599,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:11.714,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:12.582,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:13.014,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,1
+2026/11/30 16:50:13.136,2,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:13.461,2,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:14.280,2,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:14.731,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:14.756,2,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,2
+2026/11/30 16:50:14.906,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:15.126,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:15.345,3,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,2
+2026/11/30 16:50:15.424,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,1
+2026/11/30 16:50:15.846,2,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:16.354,3,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,0
+2026/11/30 16:50:16.406,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:16.709,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:17.012,2,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:17.388,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:17.391,0,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,0,0,0
+2026/11/30 16:50:18.033,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:18.070,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:18.750,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:18.916,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:19.516,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:19.637,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:19.756,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:19.774,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:20.264,2,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:20.312,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:21.159,2,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:21.237,2,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:21.346,2,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:21.655,2,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:21.657,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:22.456,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:22.804,2,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:23.499,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:23.506,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:23.691,3,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,0
+2026/11/30 16:50:23.953,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:24.345,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:24.397,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:24.844,2,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:25.169,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:25.396,2,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:26.129,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:26.134,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:26.238,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:26.411,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:26.485,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:27.313,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:27.515,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:27.974,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:27.976,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:28.763,2,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:28.780,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:28.968,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:29.034,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:29.166,1,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:29.574,2,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:29.878,2,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:30.153,1,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:30.741,4,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,4,0,0
+2026/11/30 16:50:31.028,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:31.044,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:31.126,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:31.180,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:31.268,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:32.255,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:32.266,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:32.859,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:33.153,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:33.312,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:33.838,2,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:33.953,1,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:34.346,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:34.526,2,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:34.673,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:35.216,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:35.352,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:35.864,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:35.885,1,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:36.620,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:36.631,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:37.179,2,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:37.236,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:37.493,1,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:37.638,3,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,3,0,0
+2026/11/30 16:50:37.715,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:37.950,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:38.430,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:38.536,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:39.179,2,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:40.015,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:40.161,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:40.396,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:40.796,2,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:40.941,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:41.002,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:41.080,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:41.112,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:41.180,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:41.204,1,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:42.580,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:42.891,2,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:43.332,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:43.433,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:43.510,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:43.928,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:44.306,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:44.627,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:44.776,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:44.857,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:44.864,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:45.853,2,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:46.057,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:46.873,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:47.025,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:47.311,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:47.322,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:47.847,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:47.943,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:48.260,1,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:48.363,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:48.498,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:49.307,2,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:49.527,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:49.547,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:50.058,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:50.356,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:50.447,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:50.513,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:50.545,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,0,0,0
+2026/11/30 16:50:50.891,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:51.714,2,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:51.999,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:52.133,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:52.238,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:52.699,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:52.926,2,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:53.166,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:53.356,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:53.361,0,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,0,0,0
+2026/11/30 16:50:54.436,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:54.506,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:54.978,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:50:55.621,2,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:50:55.670,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:55.806,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:55.839,1,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:56.234,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:56.625,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:57.054,1,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:57.325,3,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,0
+2026/11/30 16:50:57.405,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:50:57.636,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:50:57.910,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:58.087,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:59.487,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:50:59.571,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:50:59.672,2,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:00.093,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:00.144,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:00.155,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:00.262,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:00.314,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:00.424,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:01.619,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:01.957,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:51:02.269,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:02.822,2,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:02.886,3,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,0
+2026/11/30 16:51:03.077,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:03.106,2,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:03.455,2,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:03.504,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:03.695,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:04.941,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:05.181,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:05.317,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:05.564,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:05.596,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:05.840,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:06.209,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:06.515,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:06.979,2,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:07.257,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:07.324,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,1
+2026/11/30 16:51:07.827,2,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,1
+2026/11/30 16:51:08.693,2,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:09.021,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,2
+2026/11/30 16:51:09.560,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:09.600,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,2
+2026/11/30 16:51:09.856,2,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:10.101,2,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:10.167,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:10.231,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:10.414,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:11.403,1,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:11.558,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:11.682,1,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:11.866,4,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,4,0,3
+2026/11/30 16:51:11.878,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:12.105,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,2
+2026/11/30 16:51:12.538,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:13.192,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:13.512,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:13.651,2,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:13.802,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:14.126,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:14.610,2,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:14.939,2,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:15.143,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,1
+2026/11/30 16:51:15.432,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:15.695,3,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,0
+2026/11/30 16:51:15.984,3,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,2
+2026/11/30 16:51:16.120,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,1
+2026/11/30 16:51:16.387,2,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:16.563,1,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:16.892,3,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,3,0,2
+2026/11/30 16:51:17.790,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:18.062,2,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:18.112,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:18.155,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:18.356,2,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:18.955,3,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,0
+2026/11/30 16:51:19.002,2,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:19.923,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:20.254,3,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,3,0,0
+2026/11/30 16:51:20.461,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:20.782,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:20.962,2,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:21.158,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:21.587,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:21.689,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:21.701,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:22.366,2,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:23.352,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:23.524,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:23.591,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:23.770,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:24.094,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:24.134,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:24.430,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:25.010,4,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,4,0,0
+2026/11/30 16:51:25.302,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:25.398,1,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:25.967,2,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:26.166,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:26.608,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:26.771,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:27.212,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:27.602,2,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:28.228,2,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:28.267,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:28.373,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:28.519,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:28.675,1,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:28.830,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:28.887,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:29.621,2,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:30.165,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:30.407,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:30.492,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:30.591,2,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:30.784,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:31.335,2,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:31.517,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:32.151,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:32.215,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:32.244,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:32.603,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:33.540,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:33.705,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:33.779,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:34.186,2,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:34.222,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:34.266,2,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:34.357,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:35.166,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:35.313,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:35.782,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:36.175,4,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,4,0,0
+2026/11/30 16:51:37.109,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:37.222,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:37.225,0,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,0,0,0
+2026/11/30 16:51:37.412,2,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:37.451,3,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,3,0,0
+2026/11/30 16:51:37.548,5,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,5,0,0
+2026/11/30 16:51:38.187,2,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:38.284,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:38.692,2,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:39.367,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:39.662,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:39.886,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:40.076,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:40.676,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:40.936,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:40.995,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:41.004,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:41.794,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:42.054,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:42.152,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:42.272,2,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:43.011,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:43.045,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:43.464,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:43.672,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:43.940,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:44.191,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:44.241,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:44.697,2,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:45.304,2,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:45.970,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:46.145,9,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,9,0,0
+2026/11/30 16:51:46.457,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:46.498,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:46.794,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:47.296,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:47.553,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:47.791,2,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:48.072,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:48.352,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:48.887,2,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:48.967,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:48.997,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:49.859,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:50.413,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:50.424,0,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,0,0,0
+2026/11/30 16:51:50.441,0,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,0,0,0
+2026/11/30 16:51:50.696,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:51.124,2,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:51.143,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:51.539,1,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:51.605,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:52.222,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:52.733,2,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:52.907,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:51:53.020,2,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:53.035,1,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:53.741,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:54.155,2,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:51:54.654,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:54.850,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:55.204,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:55.371,4,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,4,0,0
+2026/11/30 16:51:55.435,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:56.340,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:51:56.628,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:56.852,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:57.198,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:51:57.391,1,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:57.445,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:57.520,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:58.129,2,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:58.659,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:51:58.809,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:51:58.830,4,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,4,0,0
+2026/11/30 16:51:59.431,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:51:59.782,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:00.434,2,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:00.516,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:00.638,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:00.702,1,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:01.079,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:01.090,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:01.391,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:02.539,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:02.722,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:02.796,1,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:03.208,5,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,5,0,0
+2026/11/30 16:52:03.458,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:03.615,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:03.683,2,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:03.817,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:03.992,2,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:52:04.269,1,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:04.777,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:05.087,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:05.517,1,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:05.842,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:06.105,2,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:52:06.173,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:06.183,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:06.804,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:06.888,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:06.936,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:07.081,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:07.738,50,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,50,0,10
+2026/11/30 16:52:08.434,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:08.517,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:08.517,3,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,3,0,0
+2026/11/30 16:52:08.932,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:09.063,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:09.159,2,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,1
+2026/11/30 16:52:09.228,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:09.243,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:09.657,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:10.535,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:11.680,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:11.707,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:11.788,1,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:11.797,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,1
+2026/11/30 16:52:11.995,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:12.042,1,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:12.121,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,2
+2026/11/30 16:52:12.367,2,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,1
+2026/11/30 16:52:12.500,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:13.542,3,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,2
+2026/11/30 16:52:14.004,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:52:14.047,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:14.374,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:14.622,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:14.887,2,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:14.967,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:14.997,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:15.080,3,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,3,0,0
+2026/11/30 16:52:15.876,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:52:16.347,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:16.647,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:17.056,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:17.121,1,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:17.159,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,2
+2026/11/30 16:52:17.394,2,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:17.395,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,2
+2026/11/30 16:52:18.361,2,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,1
+2026/11/30 16:52:18.588,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:19.363,2,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,1
+2026/11/30 16:52:19.458,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:19.718,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:19.767,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:20.356,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:20.490,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:20.789,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:20.933,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:21.354,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:22.109,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:22.195,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:22.248,1,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:23.002,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:23.216,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:23.307,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:23.706,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:23.911,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:24.631,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:24.637,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:24.753,2,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:25.546,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:25.611,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:25.806,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:26.313,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:26.876,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:26.955,1,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:27.074,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:27.219,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:27.557,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:27.629,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:27.865,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:28.539,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:28.949,2,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:28.962,1,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:29.165,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:29.840,2,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:52:30.080,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:30.129,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:30.143,1,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:30.284,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:30.472,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:30.925,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:31.272,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:32.330,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:32.977,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:33.073,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:33.213,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:33.497,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:33.738,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:33.791,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:33.987,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:34.127,2,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:52:34.343,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:34.811,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:35.289,1,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:35.688,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:35.913,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:36.072,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:36.187,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:36.559,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:37.336,1,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:37.421,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:37.520,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:37.606,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:37.657,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:37.770,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:52:38.480,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:39.047,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:39.371,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:39.610,2,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:39.625,1,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:39.698,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:40.168,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:40.532,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:41.156,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:41.396,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:41.396,2,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:52:41.622,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:42.444,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:42.546,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:42.845,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:43.013,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:43.433,2,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:43.605,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:43.751,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:44.707,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:44.891,2,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:45.006,1,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:45.331,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:45.612,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:46.177,1,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:46.218,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:46.292,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:46.311,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:46.755,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:46.953,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:48.233,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:48.258,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:48.727,1,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:48.871,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:48.906,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:49.314,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:49.612,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:49.708,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:50.051,2,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:52:50.091,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:50.881,2,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:51.040,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:51.665,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:52.174,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:52.362,1,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:52.386,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:52.517,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:52.746,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:53.423,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:53.501,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:53.792,2,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:52:54.108,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:52:54.224,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:54.644,2,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:52:55.256,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:55.846,2,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:52:56.087,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:56.163,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:56.237,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:52:56.738,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:52:56.791,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:52:57.269,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:57.274,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,0,0,0
+2026/11/30 16:52:57.308,1,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:58.365,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:59.060,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:52:59.116,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:59.159,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:59.192,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:52:59.244,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:59.556,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:52:59.638,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:00.197,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:00.200,0,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,0,0,0
+2026/11/30 16:53:01.588,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:01.762,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:01.823,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:02.259,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:02.275,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:02.764,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:03.096,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:03.098,1,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:03.140,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:04.083,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:04.665,1,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:05.319,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:05.555,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:05.648,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:06.077,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:06.151,1,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:06.458,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:06.472,1,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:06.501,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:06.893,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:07.422,2,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:07.848,2,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:53:08.578,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:08.898,7,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,7,0,5
+2026/11/30 16:53:08.963,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:08.963,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:08.968,0,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,0,0,0
+2026/11/30 16:53:09.348,2,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:53:09.501,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:09.999,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,0,0,0
+2026/11/30 16:53:10.600,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:10.976,2,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,1
+2026/11/30 16:53:11.147,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:11.423,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:11.510,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:12.131,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:12.146,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:12.723,3,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,2
+2026/11/30 16:53:12.874,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:12.909,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:13.580,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:13.609,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:13.744,2,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,2
+2026/11/30 16:53:14.082,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:53:15.119,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:15.128,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,3,0,2
+2026/11/30 16:53:15.283,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:15.577,2,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,1
+2026/11/30 16:53:15.704,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:16.089,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:16.157,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:16.557,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:17.171,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:17.417,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:17.574,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,1
+2026/11/30 16:53:17.707,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:18.087,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:18.549,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:18.569,1,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:18.845,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:19.201,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:19.237,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:19.908,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,3,0,2
+2026/11/30 16:53:20.245,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,1
+2026/11/30 16:53:20.669,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,1
+2026/11/30 16:53:20.952,1,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:20.996,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:21.244,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:21.262,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:21.310,2,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:21.515,1,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:22.734,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:23.202,2,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:53:23.382,2,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:53:23.522,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:23.611,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:23.692,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:23.790,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:24.078,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:24.824,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:24.865,2,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:25.286,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:25.332,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:25.675,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:26.541,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:26.825,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:26.911,1,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:26.920,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:26.922,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:27.180,0,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,0,0,0
+2026/11/30 16:53:28.191,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:28.203,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:28.379,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:28.791,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:28.962,1,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:29.100,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:29.300,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:30.415,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:30.574,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:30.624,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:30.855,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:31.295,1,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:31.642,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:31.942,1,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:31.987,1,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:32.158,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:32.868,2,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:32.900,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:33.077,2,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:33.395,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:33.490,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:34.007,4,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,4,0,0
+2026/11/30 16:53:34.123,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:34.655,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:34.741,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:35.038,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:35.816,1,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:35.819,0,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,0,0,0
+2026/11/30 16:53:36.394,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:36.814,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:36.851,0,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,0,0,0
+2026/11/30 16:53:37.163,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:37.198,0,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,0,0,0
+2026/11/30 16:53:37.239,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:37.283,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:38.478,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:39.211,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:39.453,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:39.517,1,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:39.605,1,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:39.676,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:39.923,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:39.980,1,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:41.153,2,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:53:41.153,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:41.839,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:42.636,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:42.818,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:43.082,3,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,3,0,0
+2026/11/30 16:53:43.251,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:43.416,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:43.662,2,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:43.758,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:44.479,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:44.942,2,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:45.036,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:45.140,2,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:53:45.553,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:46.382,1,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:46.475,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:46.632,2,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:53:46.677,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:47.145,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:47.539,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:47.923,1,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:48.521,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:48.552,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:48.676,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:48.724,0,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,0,0,0
+2026/11/30 16:53:48.752,1,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:49.175,1,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:49.349,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:50.065,2,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:50.565,2,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:53:50.688,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:51.123,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:51.418,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:51.810,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:51.902,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:52.182,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:52.353,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:52.353,2,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:52.385,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:53.620,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:53.652,1,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:54.321,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:54.461,0,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,0,0,0
+2026/11/30 16:53:55.022,1,02 Catalogo,200,OK,Clientes de la campaña 1-7,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:55.133,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:55.257,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:55.862,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:56.049,1,02 Catalogo,200,OK,Clientes de la campaña 1-1,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:56.142,1,03 Validar cupon,200,OK,Clientes de la campaña 1-9,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:56.142,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:56.345,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:53:57.360,2,03 Validar cupon,200,OK,Clientes de la campaña 1-3,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,2,0,0
+2026/11/30 16:53:58.267,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-5,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:58.298,1,03 Validar cupon,200,OK,Clientes de la campaña 1-7,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:53:58.579,1,02 Catalogo,200,OK,Clientes de la campaña 1-4,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:58.876,1,02 Catalogo,200,OK,Clientes de la campaña 1-2,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:58.937,2,02 Catalogo,200,OK,Clientes de la campaña 1-6,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,2,0,0
+2026/11/30 16:53:59.140,1,02 Catalogo,200,OK,Clientes de la campaña 1-8,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:59.641,1,02 Catalogo,200,OK,Clientes de la campaña 1-10,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:53:59.656,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-9,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:53:59.688,1,03 Validar cupon,200,OK,Clientes de la campaña 1-1,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:54:00.358,1,02 Catalogo,200,OK,Clientes de la campaña 1-5,text,true,,1820,285,10,10,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:54:00.358,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-3,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,2,0,0
+2026/11/30 16:54:01.388,1,03 Validar cupon,200,OK,Clientes de la campaña 1-8,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:54:01.685,1,03 Validar cupon,200,OK,Clientes de la campaña 1-6,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:54:01.717,1,03 Validar cupon,200,OK,Clientes de la campaña 1-4,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:54:01.873,1,03 Validar cupon,200,OK,Clientes de la campaña 1-10,text,true,,714,342,10,10,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:54:01.873,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-1,text,true,,926,412,10,10,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:54:02.028,3,04 Confirmar pedido,201,Created,Clientes de la campaña 1-7,text,true,,926,412,9,9,http://localhost:3000/api/v1/pedidos,3,0,0
+2026/11/30 16:54:02.464,4,03 Validar cupon,200,OK,Clientes de la campaña 1-2,text,true,,714,342,8,8,http://localhost:3000/api/v1/cupones/validar,4,0,0
+2026/11/30 16:54:02.921,1,03 Validar cupon,200,OK,Clientes de la campaña 1-5,text,true,,714,342,8,8,http://localhost:3000/api/v1/cupones/validar,1,0,0
+2026/11/30 16:54:02.967,1,02 Catalogo,200,OK,Clientes de la campaña 1-3,text,true,,1820,285,7,7,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:54:03.264,1,02 Catalogo,200,OK,Clientes de la campaña 1-9,text,true,,1820,285,6,6,http://localhost:3000/api/v1/productos?activo=true&limite=100,1,0,0
+2026/11/30 16:54:03.857,4,04 Confirmar pedido,201,Created,Clientes de la campaña 1-8,text,true,,926,412,5,5,http://localhost:3000/api/v1/pedidos,4,0,0
+2026/11/30 16:54:04.777,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-4,text,true,,926,412,4,4,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:54:05.119,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-6,text,true,,926,412,3,3,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:54:05.119,1,04 Confirmar pedido,201,Created,Clientes de la campaña 1-10,text,true,,927,413,3,3,http://localhost:3000/api/v1/pedidos,1,0,0
+2026/11/30 16:54:05.198,2,04 Confirmar pedido,201,Created,Clientes de la campaña 1-2,text,true,,926,412,1,1,http://localhost:3000/api/v1/pedidos,2,0,0

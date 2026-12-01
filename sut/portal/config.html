@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Configuración · Portal Andén</title>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<main>
+  <div class="cabecera-pagina">
+    <div>
+      <h1 data-test="titulo-pagina">Configuración del negocio</h1>
+      <p>Las reglas que gobiernan el cálculo del pedido. La leen admin, super_admin y auditor;
+         solo el <code>super_admin</code> las puede cambiar.</p>
+    </div>
+  </div>
+
+  <div id="zona-aviso"></div>
+
+  <div class="rejilla-2">
+    <div class="tarjeta">
+      <h2>Parámetros</h2>
+      <form id="form-config" novalidate data-test="form-config">
+        <div class="campo">
+          <label for="costo_envio">Costo del envío (colones)</label>
+          <input type="number" id="costo_envio" name="costo_envio" min="0" step="100" data-test="campo-costo-envio">
+        </div>
+        <div class="campo">
+          <label for="envio_gratis_desde">Envío gratis a partir de (colones)</label>
+          <input type="number" id="envio_gratis_desde" name="envio_gratis_desde" min="0" step="1000"
+                 data-test="campo-envio-gratis">
+        </div>
+        <div class="campo">
+          <label for="descuento_maximo">Descuento máximo de un cupón (%)</label>
+          <input type="number" id="descuento_maximo" name="descuento_maximo" min="1" max="100"
+                 data-test="campo-descuento-maximo">
+          <div class="pista">Al bajarlo, crear un cupón por encima del tope devuelve 422.</div>
+        </div>
+        <div class="campo">
+          <label for="limite_validaciones">Validaciones de cupón por minuto</label>
+          <input type="number" id="limite_validaciones" name="limite_validaciones" min="1"
+                 data-test="campo-limite">
+          <div class="pista">Pasado el límite, la API responde 429.</div>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="primario" id="btn-guardar" data-test="btn-guardar">Guardar configuración</button>
+          <button type="button" id="btn-restaurar" data-test="btn-restaurar">Valores de fábrica</button>
+          <span id="estado-form" class="pista" data-test="estado-form"></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Efecto de estos valores</h2>
+      <p class="ayuda">Simulación inmediata: cambie un monto y vea cómo queda el cobro con la
+         configuración actual. No llama a la API, calcula en la página.</p>
+      <div class="campo">
+        <label for="sim-monto">Monto del pedido</label>
+        <input type="number" id="sim-monto" value="25000" min="0" step="500" data-test="campo-simulacion">
+      </div>
+      <div class="resumen">
+        <div class="linea-resumen"><span>Monto</span><span data-test="sim-monto-valor" id="sim-monto-valor">₡ 0</span></div>
+        <div class="linea-resumen"><span>Envío</span><span data-test="sim-envio" id="sim-envio">₡ 0</span></div>
+        <div class="linea-resumen total"><span>Total sin cupón</span><span data-test="sim-total" id="sim-total">₡ 0</span></div>
+      </div>
+      <p class="pista" id="sim-nota" data-test="sim-nota" style="margin-top:10px"></p>
+      <div class="aviso info" style="margin-top:16px" data-test="aviso-reinicio">
+        <strong>Reiniciar el ambiente</strong>
+        Devuelve productos, cupones, pedidos, usuarios y esta configuración al estado base.
+        <div class="acciones"><button id="btn-reiniciar" class="peligro" data-test="btn-reiniciar">Reiniciar ambiente</button></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="pie"><span>Andén Lab · configuración</span></footer>
+
+<script src="/app.js"></script>
+<script>
+(function () {
+  if (!Anden.proteger('config:leer')) return;
+  var puedeEditar = Anden.puede('config:editar');
+  var puedeReiniciar = Anden.puede('ambiente:reiniciar');
+  var actual = {};
+
+  if (!puedeEditar) {
+    document.querySelectorAll('#form-config input, #form-config button').forEach(function (e) { e.disabled = true; });
+    Anden.avisar('#zona-aviso', 'alerta', 'Modo solo lectura',
+      'Su rol puede ver la configuración pero no modificarla. Cambiarla exige el permiso config:editar.');
+  }
+  if (!puedeReiniciar) document.getElementById('btn-reiniciar').disabled = true;
+
+  function pintar(c) {
+    actual = c;
+    document.getElementById('costo_envio').value = c.costo_envio;
+    document.getElementById('envio_gratis_desde').value = c.envio_gratis_desde;
+    document.getElementById('descuento_maximo').value = c.descuento_maximo;
+    document.getElementById('limite_validaciones').value = c.limite_validaciones;
+    simular();
+  }
+
+  function simular() {
+    var monto = Number(document.getElementById('sim-monto').value) || 0;
+    var gratisDesde = Number(document.getElementById('envio_gratis_desde').value) || 0;
+    var costo = Number(document.getElementById('costo_envio').value) || 0;
+    var envio = monto >= gratisDesde ? 0 : costo;
+    document.getElementById('sim-monto-valor').textContent = Anden.colones(monto);
+    document.getElementById('sim-envio').textContent = Anden.colones(envio);
+    document.getElementById('sim-total').textContent = Anden.colones(monto + envio);
+    document.getElementById('sim-nota').textContent = envio === 0
+      ? 'El monto alcanza el mínimo, así que el envío va gratis.'
+      : 'Faltan ' + Anden.colones(gratisDesde - monto) + ' para que el envío sea gratis.';
+  }
+
+  ['sim-monto', 'envio_gratis_desde', 'costo_envio'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', simular);
+  });
+
+  Anden.api('GET', '/config').then(function (r) { pintar(r.datos); })
+    .catch(function (e) { Anden.avisar('#zona-aviso', 'error', 'No se pudo cargar la configuración', e.message); });
+
+  document.getElementById('form-config').addEventListener('submit', function (e) {
+    e.preventDefault();
+    Anden.limpiarAviso('#zona-aviso');
+    Anden.api('PUT', '/config', {
+      costo_envio: Number(document.getElementById('costo_envio').value),
+      envio_gratis_desde: Number(document.getElementById('envio_gratis_desde').value),
+      descuento_maximo: Number(document.getElementById('descuento_maximo').value),
+      limite_validaciones: Number(document.getElementById('limite_validaciones').value)
+    }).then(function (r) {
+      pintar(r.datos);
+      document.getElementById('estado-form').textContent = 'Guardada a las ' + new Date().toLocaleTimeString('es-CR');
+      Anden.toast('Configuración guardada', 'ok');
+    }).catch(function (err) {
+      Anden.avisar('#zona-aviso', 'error',
+        'No se guardó (' + err.estado + ' ' + err.codigo + ')', err.message);
+      Anden.toast('No se guardó la configuración', 'error');
+    });
+  });
+
+  document.getElementById('btn-restaurar').addEventListener('click', function () {
+    document.getElementById('costo_envio').value = 2500;
+    document.getElementById('envio_gratis_desde').value = 30000;
+    document.getElementById('descuento_maximo').value = 50;
+    document.getElementById('limite_validaciones').value = 60;
+    simular();
+    Anden.toast('Valores de fábrica cargados en el formulario. Falta guardar.');
+  });
+
+  document.getElementById('btn-reiniciar').addEventListener('click', function () {
+    Anden.confirmar('Reiniciar el ambiente',
+      'Productos, cupones, pedidos, usuarios y configuración vuelven al estado base. ' +
+      'Su sesión se mantiene abierta.', 'Sí, reiniciar')
+      .then(function (ok) {
+        if (!ok) return;
+        Anden.api('POST', '/admin/reiniciar').then(function () {
+          Anden.toast('Ambiente reiniciado', 'ok');
+          return Anden.api('GET', '/config');
+        }).then(function (r) { pintar(r.datos); })
+          .catch(function (e) { Anden.avisar('#zona-aviso', 'error', 'No se pudo reiniciar', e.message); });
+      });
+  });
+})();
+</script>
+</body>
+</html>

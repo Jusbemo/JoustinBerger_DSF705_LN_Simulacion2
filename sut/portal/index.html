@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ingreso · Portal Andén</title>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<main class="centrado">
+  <div class="marca-ingreso">
+    <div class="emblema" aria-hidden="true">A</div>
+    <h1 data-test="titulo">Portal Grupo Andén</h1>
+  </div>
+  <p style="color:var(--tinta2);margin:6px 0 24px">Abarrotes y farmacia a domicilio ·
+     ambiente de pruebas del curso DSF-705</p>
+
+  <div class="tarjeta" style="text-align:left">
+    <div id="zona-aviso"></div>
+
+    <form id="form-ingreso" novalidate data-test="form-ingreso">
+      <div class="campo">
+        <label for="usuario">Usuario</label>
+        <input type="text" id="usuario" name="usuario" autocomplete="username"
+               placeholder="usuario_qa" data-test="campo-usuario">
+      </div>
+      <div class="campo">
+        <label for="clave">Contraseña</label>
+        <input type="password" id="clave" name="clave" autocomplete="current-password"
+               placeholder="••••••••" data-test="campo-clave">
+      </div>
+      <div class="campo">
+        <label class="interruptor" for="recordar">
+          <input type="checkbox" id="recordar" name="recordar" data-test="campo-recordar">
+          <span class="pista-sw"></span>
+          <span>Recordar mi usuario en este equipo</span>
+        </label>
+      </div>
+      <button type="submit" class="primario" id="btn-ingresar" data-test="btn-ingresar"
+              style="width:100%">Ingresar</button>
+    </form>
+  </div>
+
+  <details class="credenciales" data-test="credenciales">
+    <summary>Usuarios de prueba y lo que puede hacer cada uno</summary>
+    <div class="tabla-contenedor" style="margin-top:10px">
+      <table>
+        <thead><tr><th>Usuario</th><th>Clave</th><th>Rol</th><th>Qué puede hacer</th></tr></thead>
+        <tbody>
+          <tr data-test="fila-consultor"><td><code>consultor_qa</code></td><td><code>Consulta#2026</code></td>
+            <td><span class="insignia neutro">consultor</span></td><td>Solo ver el catálogo</td></tr>
+          <tr data-test="fila-operador"><td><code>usuario_qa</code></td><td><code>Qa#2026</code></td>
+            <td><span class="insignia neutro">operador</span></td><td>Catálogo, cupones y pedidos. No borra</td></tr>
+          <tr data-test="fila-admin"><td><code>admin_qa</code></td><td><code>Admin#2026</code></td>
+            <td><span class="insignia neutro">admin</span></td><td>Lo anterior + borrar y administrar usuarios</td></tr>
+          <tr data-test="fila-super"><td><code>super_qa</code></td><td><code>Super#2026</code></td>
+            <td><span class="insignia neutro">super_admin</span></td><td>Todo + configuración del negocio</td></tr>
+          <tr data-test="fila-auditor"><td><code>auditor_qa</code></td><td><code>Audita#2026</code></td>
+            <td><span class="insignia neutro">auditor</span></td><td>Solo lectura + bitácora</td></tr>
+          <tr data-test="fila-bloqueado"><td><code>bloqueado_qa</code></td><td><code>Bloqueo#2026</code></td>
+            <td><span class="insignia no">desactivado</span></td><td>No puede entrar: sirve para el caso negativo</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</main>
+
+<footer class="pie">
+  <span>Andén Lab · ambiente de pruebas local</span>
+  <span>Material de práctica, fuera del sistema:
+    <a href="/laboratorio.html" data-test="enlace-laboratorio">Laboratorio de selectores</a></span>
+</footer>
+
+<script src="/app.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('form-ingreso');
+  var usuario = document.getElementById('usuario');
+  var clave = document.getElementById('clave');
+  var boton = document.getElementById('btn-ingresar');
+
+  // Si ya hay sesión abierta, no tiene sentido quedarse aquí.
+  if (Anden.leerSesion() && !Anden.parametro('salida')) location.href = '/catalogo.html';
+
+  var recordado = null;
+  try { recordado = localStorage.getItem('anden.usuario'); } catch (e) {}
+  if (recordado) { usuario.value = recordado; document.getElementById('recordar').checked = true; }
+
+  if (Anden.parametro('motivo') === 'sin-sesion')
+    Anden.avisar('#zona-aviso', 'alerta', 'Su sesión no está abierta',
+      'Entre de nuevo para continuar.');
+  if (Anden.parametro('salida'))
+    Anden.avisar('#zona-aviso', 'ok', 'Sesión cerrada', 'Hasta luego.');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    Anden.limpiarErrores(form);
+    Anden.limpiarAviso('#zona-aviso');
+
+    var hayError = false;
+    if (!usuario.value.trim()) { Anden.marcarError(usuario, 'El usuario es obligatorio.'); hayError = true; }
+    if (!clave.value) { Anden.marcarError(clave, 'La contraseña es obligatoria.'); hayError = true; }
+    if (hayError) { usuario.focus(); return; }
+
+    boton.disabled = true;
+    boton.textContent = 'Ingresando…';
+
+    Anden.api('POST', '/auth/login',
+      { usuario: usuario.value.trim(), clave: clave.value }, { sinToken: true })
+      .then(function (r) {
+        Anden.guardarSesion(r.datos);
+        try {
+          if (document.getElementById('recordar').checked)
+            localStorage.setItem('anden.usuario', usuario.value.trim());
+          else localStorage.removeItem('anden.usuario');
+        } catch (e) {}
+        location.href = '/catalogo.html';
+      })
+      .catch(function (err) {
+        boton.disabled = false;
+        boton.textContent = 'Ingresar';
+        var titulo = err.codigo === 'USUARIO_BLOQUEADO'
+          ? 'Esta cuenta está desactivada' : 'No se pudo ingresar';
+        Anden.avisar('#zona-aviso', 'error', titulo, err.message);
+        clave.value = '';
+        clave.focus();
+      });
+  });
+})();
+</script>
+</body>
+</html>

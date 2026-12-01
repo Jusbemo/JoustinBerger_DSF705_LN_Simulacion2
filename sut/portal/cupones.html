@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cupones · Portal Andén</title>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<main>
+  <div class="cabecera-pagina">
+    <div>
+      <h1 data-test="titulo-pagina">Cupones de descuento</h1>
+      <p>La regla de negocio que originó el incidente del curso. Aquí se crean, se listan y se prueba
+         la validación contra un monto, que es la operación que descuenta dinero.</p>
+    </div>
+  </div>
+
+  <div id="zona-aviso"></div>
+
+  <div class="rejilla-2">
+    <div class="tarjeta" id="caja-crear">
+      <h2>Crear un cupón</h2>
+      <p class="ayuda">El servidor rechaza porcentajes sobre el tope configurado, fechas mal formadas
+         y códigos repetidos.</p>
+      <form id="form-cupon" novalidate data-test="form-cupon">
+        <div class="campo">
+          <label for="codigo">Código <span aria-hidden="true">*</span></label>
+          <input type="text" id="codigo" name="codigo" required placeholder="VERANO15"
+                 style="text-transform:uppercase" data-test="campo-codigo">
+        </div>
+        <div class="rejilla">
+          <div class="campo">
+            <label for="porcentaje">Porcentaje <span aria-hidden="true">*</span></label>
+            <input type="number" id="porcentaje" name="porcentaje" required min="1" max="100"
+                   placeholder="15" data-test="campo-porcentaje">
+          </div>
+          <div class="campo">
+            <label for="vence">Vence <span aria-hidden="true">*</span></label>
+            <input type="date" id="vence" name="vence" required data-test="campo-vence">
+          </div>
+        </div>
+        <div class="rejilla">
+          <div class="campo">
+            <label for="monto_minimo">Monto mínimo</label>
+            <input type="number" id="monto_minimo" name="monto_minimo" min="0" value="0"
+                   data-test="campo-monto-minimo">
+          </div>
+          <div class="campo">
+            <label for="usos_max">Usos máximos</label>
+            <input type="number" id="usos_max" name="usos_max" min="1" value="100"
+                   data-test="campo-usos-max">
+          </div>
+        </div>
+        <div class="campo">
+          <label class="interruptor" for="envio_gratis">
+            <input type="checkbox" id="envio_gratis" name="envio_gratis" data-test="campo-envio-gratis">
+            <span class="pista-sw"></span><span>Incluye envío gratis</span>
+          </label>
+        </div>
+        <div class="acciones">
+          <button type="submit" class="primario" data-test="btn-crear-cupon">Crear cupón</button>
+          <span id="estado-cupon" class="pista" data-test="estado-cupon"></span>
+        </div>
+      </form>
+    </div>
+
+    <div class="tarjeta">
+      <h2>Probar un cupón contra un monto</h2>
+      <p class="ayuda">Es la operación <code>POST /cupones/validar</code>. Devuelve el descuento, el
+         costo de envío y el total. Aquí es donde se comprueba que el descuento se aplique una sola vez.</p>
+      <form id="form-validar" novalidate data-test="form-validar">
+        <div class="campo">
+          <label for="codigo_validar">Código del cupón</label>
+          <input type="text" id="codigo_validar" name="codigo" placeholder="DESC20"
+                 list="lista-cupones" data-test="campo-codigo-validar">
+          <datalist id="lista-cupones"></datalist>
+        </div>
+        <div class="campo">
+          <label for="monto">Monto del pedido</label>
+          <input type="number" id="monto" name="monto" min="1" value="35000" data-test="campo-monto">
+        </div>
+        <fieldset data-test="grupo-envio">
+          <legend>Tipo de envío</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="envio" value="normal" checked
+                   data-test="envio-normal"> Normal</label>
+            <label class="opcion"><input type="radio" name="envio" value="gratis"
+                   data-test="envio-gratis"> Gratis</label>
+          </div>
+        </fieldset>
+        <div class="acciones">
+          <button type="submit" class="primario" data-test="btn-validar">Validar</button>
+        </div>
+      </form>
+      <div id="resultado-validacion" class="oculto" style="margin-top:16px"></div>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <h2>Cupones registrados</h2>
+    <div class="acciones" style="margin-bottom:12px">
+      <label class="opcion"><input type="checkbox" id="ver-todos" data-test="ver-todos">
+        Incluir cupones de otros comercios</label>
+      <button id="btn-recargar" class="mini" data-test="btn-recargar">Recargar</button>
+    </div>
+    <div class="tabla-contenedor">
+      <table data-test="tabla-cupones">
+        <thead><tr>
+          <th>Código</th><th class="num">%</th><th class="num">Mínimo</th><th>Vence</th>
+          <th class="num">Usos</th><th>Envío gratis</th><th>Comercio</th><th>Estado</th><th>Acciones</th>
+        </tr></thead>
+        <tbody id="cuerpo-cupones">
+          <tr><td colspan="9" class="vacio-tabla" data-test="cargando">Cargando…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<footer class="pie"><span>Andén Lab · cupones</span></footer>
+
+<script src="/app.js"></script>
+<script>
+(function () {
+  if (!Anden.proteger('cupones:leer')) return;
+
+  var puedeCrear = Anden.puede('cupones:crear');
+  var puedeBorrar = Anden.puede('cupones:borrar');
+  var puedeValidar = Anden.puede('cupones:validar');
+  if (!puedeCrear) document.getElementById('caja-crear').classList.add('oculto');
+  if (!puedeValidar) document.getElementById('form-validar').classList.add('oculto');
+
+  function cargar() {
+    var todos = document.getElementById('ver-todos').checked ? '?todos=true' : '';
+    Anden.api('GET', '/cupones' + todos).then(function (r) {
+      var cuerpo = document.getElementById('cuerpo-cupones');
+      if (!r.datos.datos.length) {
+        cuerpo.innerHTML = '<tr><td colspan="9" class="vacio-tabla" data-test="sin-cupones">Sin cupones.</td></tr>';
+        return;
+      }
+      cuerpo.innerHTML = r.datos.datos.map(function (c) {
+        var agotado = c.usos >= c.usos_max;
+        var vencido = c.vence < new Date().toISOString().slice(0, 10);
+        var estado = !c.activo ? '<span class="insignia no">inactivo</span>'
+          : vencido ? '<span class="insignia no">vencido</span>'
+          : agotado ? '<span class="insignia espera">agotado</span>'
+          : '<span class="insignia ok">vigente</span>';
+        var acciones = puedeBorrar
+          ? '<button class="mini peligro" data-borrar="' + c.id + '" data-codigo="' + c.codigo +
+            '" data-test="borrar-' + c.codigo + '">Borrar</button>'
+          : '<span class="pista">—</span>';
+        return '<tr data-test="fila-' + c.codigo + '">' +
+          '<td><code data-test="codigo-' + c.codigo + '">' + Anden.esc(c.codigo) + '</code></td>' +
+          '<td class="num">' + c.porcentaje + ' %</td>' +
+          '<td class="num">' + Anden.colones(c.monto_minimo) + '</td>' +
+          '<td>' + c.vence + '</td>' +
+          '<td class="num" data-test="usos-' + c.codigo + '">' + c.usos + ' / ' + c.usos_max + '</td>' +
+          '<td>' + (c.envio_gratis ? 'sí' : 'no') + '</td>' +
+          '<td>' + Anden.esc(c.comercio) + '</td>' +
+          '<td data-test="estado-' + c.codigo + '">' + estado + '</td>' +
+          '<td>' + acciones + '</td></tr>';
+      }).join('');
+
+      document.getElementById('lista-cupones').innerHTML =
+        r.datos.datos.map(function (c) { return '<option value="' + Anden.esc(c.codigo) + '"></option>'; }).join('');
+
+      cuerpo.querySelectorAll('[data-borrar]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          Anden.confirmar('Borrar cupón', 'El cupón ' + b.dataset.codigo + ' se eliminará.', 'Sí, borrar')
+            .then(function (ok) {
+              if (!ok) return;
+              Anden.api('DELETE', '/cupones/' + b.dataset.borrar).then(function () {
+                Anden.toast('Cupón ' + b.dataset.codigo + ' eliminado', 'ok'); cargar();
+              }).catch(function (e) { Anden.toast(e.message, 'error'); });
+            });
+        });
+      });
+    }).catch(function (err) {
+      document.getElementById('cuerpo-cupones').innerHTML =
+        '<tr><td colspan="9" class="vacio-tabla" data-test="error-tabla">' + Anden.esc(err.message) + '</td></tr>';
+    });
+  }
+
+  document.getElementById('ver-todos').addEventListener('change', cargar);
+  document.getElementById('btn-recargar').addEventListener('click', cargar);
+
+  document.getElementById('form-cupon').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = e.target;
+    Anden.limpiarErrores(form);
+    Anden.limpiarAviso('#zona-aviso');
+    var codigo = document.getElementById('codigo');
+    var porcentaje = document.getElementById('porcentaje');
+    var vence = document.getElementById('vence');
+    var malo = false;
+    if (!codigo.value.trim()) { Anden.marcarError(codigo, 'El código es obligatorio.'); malo = true; }
+    else if (codigo.value.trim().length < 4) { Anden.marcarError(codigo, 'Al menos 4 caracteres.'); malo = true; }
+    if (!porcentaje.value) { Anden.marcarError(porcentaje, 'El porcentaje es obligatorio.'); malo = true; }
+    if (!vence.value) { Anden.marcarError(vence, 'La fecha de vencimiento es obligatoria.'); malo = true; }
+    if (malo) return;
+
+    Anden.api('POST', '/cupones', {
+      codigo: codigo.value.trim().toUpperCase(),
+      porcentaje: Number(porcentaje.value),
+      vence: vence.value,
+      monto_minimo: Number(document.getElementById('monto_minimo').value) || 0,
+      usos_max: Number(document.getElementById('usos_max').value) || 100,
+      envio_gratis: document.getElementById('envio_gratis').checked
+    }).then(function (r) {
+      Anden.toast('Cupón ' + r.datos.codigo + ' creado', 'ok');
+      document.getElementById('estado-cupon').textContent = 'Creado ' + r.datos.id;
+      form.reset();
+      cargar();
+    }).catch(function (err) {
+      Anden.pintarFallosApi(form, err);
+      Anden.avisar('#zona-aviso', 'error', 'No se creó el cupón (' + err.estado + ' ' + err.codigo + ')', err.message);
+    });
+  });
+
+  document.getElementById('form-validar').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var zona = document.getElementById('resultado-validacion');
+    var envio = document.querySelector('input[name="envio"]:checked').value;
+    Anden.api('POST', '/cupones/validar', {
+      codigo: document.getElementById('codigo_validar').value.trim().toUpperCase(),
+      monto: Number(document.getElementById('monto').value),
+      envio: envio
+    }).then(function (r) {
+      var d = r.datos;
+      zona.className = 'resumen';
+      zona.setAttribute('data-test', 'resultado-ok');
+      zona.innerHTML =
+        '<div class="linea-resumen"><span>Monto</span><span data-test="res-monto">' + Anden.colones(d.monto) + '</span></div>' +
+        '<div class="linea-resumen"><span>Descuento (' + d.porcentaje + ' %)</span>' +
+        '<span data-test="res-descuento">− ' + Anden.colones(d.descuento) + '</span></div>' +
+        '<div class="linea-resumen"><span>Envío</span><span data-test="res-envio">' + Anden.colones(d.costo_envio) + '</span></div>' +
+        '<div class="linea-resumen total"><span>Total</span><span data-test="res-total">' + Anden.colones(d.total) + '</span></div>';
+      zona.classList.remove('oculto');
+      Anden.toast('Cupón aplicado', 'ok');
+    }).catch(function (err) {
+      zona.className = 'aviso error';
+      zona.setAttribute('role', 'alert');
+      zona.setAttribute('data-test', 'resultado-error');
+      zona.innerHTML = '<strong data-test="error-codigo">' + Anden.esc(err.codigo) + '</strong>' + Anden.esc(err.message);
+      zona.classList.remove('oculto');
+    });
+  });
+
+  cargar();
+})();
+</script>
+</body>
+</html>

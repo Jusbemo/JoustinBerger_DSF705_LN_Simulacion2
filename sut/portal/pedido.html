@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Armar pedido · Portal Andén</title>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<main>
+  <div class="cabecera-pagina">
+    <div>
+      <h1 data-test="titulo-pagina">Armar un pedido</h1>
+      <p>El flujo crítico del negocio en tres pasos: elegir, calcular y confirmar. Es el recorrido que
+         conviene automatizar de punta a punta.</p>
+    </div>
+  </div>
+
+  <div class="pasos" data-test="pasos">
+    <div class="paso" id="paso-1" aria-current="step" data-test="paso-1">1 · Productos</div>
+    <div class="paso" id="paso-2" data-test="paso-2">2 · Envío y cupón</div>
+    <div class="paso" id="paso-3" data-test="paso-3">3 · Confirmación</div>
+  </div>
+
+  <div id="zona-aviso"></div>
+
+  <!-- ─────────── PASO 1 ─────────── -->
+  <section id="etapa-1" data-test="etapa-1">
+    <div class="rejilla-2">
+      <div class="tarjeta">
+        <h2>Productos disponibles</h2>
+        <p class="ayuda">Solo se listan los productos activos con inventario. Escriba la cantidad y
+           agréguelos al carrito.</p>
+        <div class="campo">
+          <label for="buscar-prod">Buscar</label>
+          <input type="search" id="buscar-prod" placeholder="Filtrar por nombre o SKU"
+                 data-test="buscar-producto">
+        </div>
+        <div class="tabla-contenedor">
+          <table data-test="tabla-disponibles">
+            <thead><tr><th>Producto</th><th class="num">Precio</th><th class="num">Disp.</th>
+              <th style="width:90px">Cantidad</th><th></th></tr></thead>
+            <tbody id="cuerpo-disponibles">
+              <tr><td colspan="5" class="vacio-tabla" data-test="cargando">Cargando…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>Carrito</h2>
+        <p class="ayuda">Debe tener al menos un producto para continuar.</p>
+        <div class="tabla-contenedor">
+          <table data-test="tabla-carrito">
+            <thead><tr><th>SKU</th><th class="num">Cant.</th><th class="num">Subtotal</th><th></th></tr></thead>
+            <tbody id="cuerpo-carrito">
+              <tr><td colspan="4" class="vacio-tabla" data-test="carrito-vacio">El carrito está vacío.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="resumen" style="margin-top:14px">
+          <div class="linea-resumen"><span>Artículos</span>
+            <span data-test="carrito-articulos" id="carrito-articulos">0</span></div>
+          <div class="linea-resumen total"><span>Monto</span>
+            <span data-test="carrito-monto" id="carrito-monto">₡ 0</span></div>
+        </div>
+        <div class="acciones">
+          <button class="primario" id="btn-paso2" data-test="btn-ir-paso2" disabled>Continuar →</button>
+          <button id="btn-vaciar" data-test="btn-vaciar">Vaciar carrito</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── PASO 2 ─────────── -->
+  <section id="etapa-2" class="oculto" data-test="etapa-2">
+    <div class="rejilla-2">
+      <div class="tarjeta">
+        <h2>Envío y cupón</h2>
+        <fieldset data-test="grupo-envio">
+          <legend>Tipo de envío</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="envio" value="normal" checked
+                   data-test="envio-normal"> Normal</label>
+            <label class="opcion"><input type="radio" name="envio" value="gratis"
+                   data-test="envio-gratis"> Gratis (exige cupón o monto mínimo)</label>
+          </div>
+        </fieldset>
+        <div class="campo">
+          <label for="cupon">Código de cupón (opcional)</label>
+          <div style="display:flex;gap:8px">
+            <input type="text" id="cupon" placeholder="DESC20" style="text-transform:uppercase"
+                   data-test="campo-cupon">
+            <button type="button" id="btn-aplicar" data-test="btn-aplicar-cupon">Aplicar</button>
+            <button type="button" id="btn-quitar-cupon" class="oculto" data-test="btn-quitar-cupon">Quitar</button>
+          </div>
+          <div class="pista" id="estado-cupon" data-test="estado-cupon">Sin cupón.</div>
+        </div>
+        <div class="campo">
+          <label for="direccion">Dirección de entrega <span aria-hidden="true">*</span></label>
+          <textarea id="direccion" placeholder="Provincia, cantón, señas exactas"
+                    data-test="campo-direccion"></textarea>
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono de contacto <span aria-hidden="true">*</span></label>
+          <input type="tel" id="telefono" placeholder="8888-8888" data-test="campo-telefono">
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>Resumen del cobro</h2>
+        <div class="resumen" id="resumen-cobro">
+          <div class="linea-resumen"><span>Monto</span><span data-test="cobro-monto" id="cobro-monto">₡ 0</span></div>
+          <div class="linea-resumen"><span>Descuento</span><span data-test="cobro-descuento" id="cobro-descuento">₡ 0</span></div>
+          <div class="linea-resumen"><span>Envío</span><span data-test="cobro-envio" id="cobro-envio">₡ 0</span></div>
+          <div class="linea-resumen total"><span>Total</span><span data-test="cobro-total" id="cobro-total">₡ 0</span></div>
+        </div>
+        <p class="pista" style="margin-top:12px" data-test="nota-envio" id="nota-envio"></p>
+        <div class="acciones">
+          <button id="btn-volver1" data-test="btn-volver-paso1">← Volver</button>
+          <button class="primario" id="btn-paso3" data-test="btn-ir-paso3">Revisar y confirmar →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── PASO 3 ─────────── -->
+  <section id="etapa-3" class="oculto" data-test="etapa-3">
+    <div class="tarjeta">
+      <h2>Revisión final</h2>
+      <p class="ayuda">Compruebe que el total sea la suma del monto menos el descuento más el envío.
+         Es la verificación que protege el dinero.</p>
+      <div class="tabla-contenedor" style="margin-bottom:16px">
+        <table data-test="tabla-revision">
+          <thead><tr><th>SKU</th><th class="num">Cantidad</th><th class="num">Precio</th><th class="num">Subtotal</th></tr></thead>
+          <tbody id="cuerpo-revision"></tbody>
+        </table>
+      </div>
+      <div class="rejilla-2">
+        <div>
+          <div class="resumen">
+            <div class="linea-resumen"><span>Entrega en</span><span data-test="rev-direccion" id="rev-direccion">—</span></div>
+            <div class="linea-resumen"><span>Teléfono</span><span data-test="rev-telefono" id="rev-telefono">—</span></div>
+            <div class="linea-resumen"><span>Cupón</span><span data-test="rev-cupon" id="rev-cupon">ninguno</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="resumen">
+            <div class="linea-resumen"><span>Monto</span><span data-test="rev-monto" id="rev-monto">₡ 0</span></div>
+            <div class="linea-resumen"><span>Descuento</span><span data-test="rev-descuento" id="rev-descuento">₡ 0</span></div>
+            <div class="linea-resumen"><span>Envío</span><span data-test="rev-envio" id="rev-envio">₡ 0</span></div>
+            <div class="linea-resumen total"><span>Total a pagar</span><span data-test="rev-total" id="rev-total">₡ 0</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="campo" style="margin-top:16px">
+        <label class="opcion" for="acepto">
+          <input type="checkbox" id="acepto" data-test="campo-acepto">
+          <span>Confirmo que los datos de entrega son correctos</span>
+        </label>
+      </div>
+      <div class="acciones">
+        <button id="btn-volver2" data-test="btn-volver-paso2">← Volver</button>
+        <button class="primario" id="btn-confirmar" data-test="btn-confirmar-pedido" disabled>Confirmar pedido</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── RESULTADO ─────────── -->
+  <section id="etapa-ok" class="oculto" data-test="etapa-confirmado">
+    <div class="tarjeta" style="text-align:center">
+      <h2 data-test="mensaje-exito" style="color:var(--bueno)">¡Pedido confirmado!</h2>
+      <p style="font-size:17px;margin:12px 0">Número de pedido:
+        <strong data-test="numero-pedido" id="numero-pedido">—</strong></p>
+      <p data-test="total-confirmado" id="total-confirmado" style="color:var(--tinta2)"></p>
+      <div class="acciones" style="justify-content:center;margin-top:18px">
+        <a class="boton primario" href="/pedidos.html" data-test="btn-ver-pedidos">Ver mis pedidos</a>
+        <button id="btn-otro" data-test="btn-otro-pedido">Armar otro pedido</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie"><span>Andén Lab · armar pedido</span></footer>
+
+<script src="/app.js"></script>
+<script>
+(function () {
+  if (!Anden.proteger('pedidos:crear')) return;
+
+  var productos = [];
+  var carrito = [];           // {sku, nombre, precio, cantidad}
+  var cupon = null;           // {codigo, descuento, costo_envio, total}
+  var config = { costo_envio: 2500, envio_gratis_desde: 30000 };
+
+  Anden.api('GET', '/config').then(function (r) { config = r.datos; recalcular(); }).catch(function () {});
+
+  /* ── paso 1 ── */
+  function cargarProductos() {
+    Anden.api('GET', '/productos?limite=100&activo=true').then(function (r) {
+      productos = r.datos.datos.filter(function (p) { return p.inventario > 0; });
+      pintarDisponibles();
+    }).catch(function (err) {
+      document.getElementById('cuerpo-disponibles').innerHTML =
+        '<tr><td colspan="5" class="vacio-tabla" data-test="error-tabla">' + Anden.esc(err.message) + '</td></tr>';
+    });
+  }
+
+  function pintarDisponibles() {
+    var f = document.getElementById('buscar-prod').value.trim().toLowerCase();
+    var lista = productos.filter(function (p) {
+      return !f || p.nombre.toLowerCase().indexOf(f) >= 0 || p.sku.toLowerCase().indexOf(f) >= 0;
+    });
+    var cuerpo = document.getElementById('cuerpo-disponibles');
+    if (!lista.length) {
+      cuerpo.innerHTML = '<tr><td colspan="5" class="vacio-tabla" data-test="sin-disponibles">Ningún producto coincide.</td></tr>';
+      return;
+    }
+    cuerpo.innerHTML = lista.map(function (p) {
+      return '<tr data-test="disp-' + p.sku + '">' +
+        '<td><strong>' + Anden.esc(p.nombre) + '</strong><br><code>' + Anden.esc(p.sku) + '</code></td>' +
+        '<td class="num">' + Anden.colones(p.precio) + '</td>' +
+        '<td class="num" data-test="disp-inventario-' + p.sku + '">' + p.inventario + '</td>' +
+        '<td><input type="number" min="1" max="' + p.inventario + '" value="1" ' +
+          'data-cant="' + p.sku + '" data-test="cantidad-' + p.sku + '"></td>' +
+        '<td><button class="mini primario" data-agregar="' + p.sku + '" ' +
+          'data-test="agregar-' + p.sku + '">Agregar</button></td></tr>';
+    }).join('');
+    cuerpo.querySelectorAll('[data-agregar]').forEach(function (b) {
+      b.addEventListener('click', function () { agregar(b.dataset.agregar); });
+    });
+  }
+
+  function agregar(sku) {
+    var p = productos.find(function (x) { return x.sku === sku; });
+    var input = document.querySelector('[data-cant="' + sku + '"]');
+    var cant = Number(input.value);
+    if (!Number.isInteger(cant) || cant < 1) { Anden.toast('La cantidad debe ser un entero positivo', 'error'); return; }
+    var yaEn = carrito.find(function (x) { return x.sku === sku; });
+    var total = (yaEn ? yaEn.cantidad : 0) + cant;
+    if (total > p.inventario) {
+      Anden.toast('Solo quedan ' + p.inventario + ' unidades de ' + sku, 'error');
+      return;
+    }
+    if (yaEn) yaEn.cantidad = total;
+    else carrito.push({ sku: sku, nombre: p.nombre, precio: p.precio, cantidad: cant });
+    Anden.toast(cant + ' × ' + p.nombre + ' agregado', 'ok', 2500);
+    pintarCarrito();
+  }
+
+  function montoCarrito() {
+    return carrito.reduce(function (a, i) { return a + i.precio * i.cantidad; }, 0);
+  }
+
+  function pintarCarrito() {
+    var cuerpo = document.getElementById('cuerpo-carrito');
+    if (!carrito.length) {
+      cuerpo.innerHTML = '<tr><td colspan="4" class="vacio-tabla" data-test="carrito-vacio">El carrito está vacío.</td></tr>';
+    } else {
+      cuerpo.innerHTML = carrito.map(function (i) {
+        return '<tr data-test="carrito-' + i.sku + '">' +
+          '<td><code>' + Anden.esc(i.sku) + '</code></td>' +
+          '<td class="num" data-test="carrito-cant-' + i.sku + '">' + i.cantidad + '</td>' +
+          '<td class="num" data-test="carrito-sub-' + i.sku + '">' + Anden.colones(i.precio * i.cantidad) + '</td>' +
+          '<td><button class="mini peligro" data-quitar="' + i.sku + '" data-test="quitar-' + i.sku + '">Quitar</button></td>' +
+          '</tr>';
+      }).join('');
+      cuerpo.querySelectorAll('[data-quitar]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          carrito = carrito.filter(function (x) { return x.sku !== b.dataset.quitar; });
+          cupon = null;
+          pintarCarrito();
+        });
+      });
+    }
+    var arts = carrito.reduce(function (a, i) { return a + i.cantidad; }, 0);
+    document.getElementById('carrito-articulos').textContent = arts;
+    document.getElementById('carrito-monto').textContent = Anden.colones(montoCarrito());
+    document.getElementById('btn-paso2').disabled = carrito.length === 0;
+    recalcular();
+  }
+
+  /* ── paso 2 ── */
+  function envioElegido() {
+    var r = document.querySelector('input[name="envio"]:checked');
+    return r ? r.value : 'normal';
+  }
+
+  function recalcular() {
+    var monto = montoCarrito();
+    var descuento = cupon ? cupon.descuento : 0;
+    var envio;
+    if (cupon) envio = cupon.costo_envio;
+    else envio = (envioElegido() === 'gratis' || monto >= config.envio_gratis_desde) ? 0 : config.costo_envio;
+    var total = monto - descuento + envio;
+
+    document.getElementById('cobro-monto').textContent = Anden.colones(monto);
+    document.getElementById('cobro-descuento').textContent = (descuento ? '− ' : '') + Anden.colones(descuento);
+    document.getElementById('cobro-envio').textContent = Anden.colones(envio);
+    document.getElementById('cobro-total').textContent = Anden.colones(total);
+    document.getElementById('nota-envio').textContent = monto >= config.envio_gratis_desde
+      ? 'El monto supera ' + Anden.colones(config.envio_gratis_desde) + ', así que el envío es gratis sin necesidad de cupón.'
+      : 'El envío cuesta ' + Anden.colones(config.costo_envio) + ' salvo que el monto llegue a ' +
+        Anden.colones(config.envio_gratis_desde) + ' o el cupón lo incluya.';
+    return { monto: monto, descuento: descuento, envio: envio, total: total };
+  }
+
+  document.getElementById('btn-aplicar').addEventListener('click', function () {
+    var codigo = document.getElementById('cupon').value.trim().toUpperCase();
+    var zona = document.getElementById('estado-cupon');
+    if (!codigo) { zona.textContent = 'Escriba un código antes de aplicar.'; return; }
+    Anden.api('POST', '/cupones/validar',
+      { codigo: codigo, monto: montoCarrito(), envio: envioElegido() })
+      .then(function (r) {
+        cupon = { codigo: codigo, descuento: r.datos.descuento, costo_envio: r.datos.costo_envio, total: r.datos.total };
+        zona.textContent = 'Cupón ' + codigo + ' aplicado: ' + r.datos.porcentaje + ' % de descuento.';
+        zona.style.color = 'var(--bueno)';
+        document.getElementById('btn-quitar-cupon').classList.remove('oculto');
+        Anden.toast('Cupón aplicado', 'ok');
+        recalcular();
+      })
+      .catch(function (err) {
+        cupon = null;
+        zona.textContent = err.codigo + ': ' + err.message;
+        zona.style.color = 'var(--malo)';
+        Anden.toast('Cupón rechazado', 'error');
+        recalcular();
+      });
+  });
+
+  document.getElementById('btn-quitar-cupon').addEventListener('click', function () {
+    cupon = null;
+    document.getElementById('cupon').value = '';
+    var z = document.getElementById('estado-cupon');
+    z.textContent = 'Sin cupón.';
+    z.style.color = '';
+    this.classList.add('oculto');
+    recalcular();
+  });
+
+  document.querySelectorAll('input[name="envio"]').forEach(function (r) {
+    r.addEventListener('change', function () { cupon = null;
+      document.getElementById('btn-quitar-cupon').classList.add('oculto');
+      document.getElementById('estado-cupon').textContent = 'Sin cupón.';
+      recalcular(); });
+  });
+
+  /* ── navegación entre pasos ── */
+  function irA(n) {
+    [1, 2, 3].forEach(function (i) {
+      document.getElementById('etapa-' + i).classList.toggle('oculto', i !== n);
+      var p = document.getElementById('paso-' + i);
+      p.classList.toggle('hecho', i < n);
+      if (i === n) p.setAttribute('aria-current', 'step'); else p.removeAttribute('aria-current');
+    });
+    document.getElementById('etapa-ok').classList.add('oculto');
+    window.scrollTo(0, 0);
+  }
+
+  document.getElementById('btn-paso2').addEventListener('click', function () { irA(2); recalcular(); });
+  document.getElementById('btn-volver1').addEventListener('click', function () { irA(1); });
+  document.getElementById('btn-volver2').addEventListener('click', function () { irA(2); });
+  document.getElementById('btn-vaciar').addEventListener('click', function () {
+    carrito = []; cupon = null; pintarCarrito(); Anden.toast('Carrito vaciado');
+  });
+  document.getElementById('buscar-prod').addEventListener('input', pintarDisponibles);
+
+  document.getElementById('btn-paso3').addEventListener('click', function () {
+    Anden.limpiarAviso('#zona-aviso');
+    var dir = document.getElementById('direccion');
+    var tel = document.getElementById('telefono');
+    Anden.limpiarErrores(document.getElementById('etapa-2'));
+    var malo = false;
+    if (!dir.value.trim()) { Anden.marcarError(dir, 'La dirección de entrega es obligatoria.'); malo = true; }
+    if (!tel.value.trim()) { Anden.marcarError(tel, 'El teléfono es obligatorio.'); malo = true; }
+    else if (!/^[0-9+\-\s()]{8,}$/.test(tel.value.trim()))
+      { Anden.marcarError(tel, 'El teléfono debe tener al menos 8 dígitos.'); malo = true; }
+    if (malo) { Anden.toast('Complete los datos de entrega', 'error'); return; }
+
+    var c = recalcular();
+    document.getElementById('cuerpo-revision').innerHTML = carrito.map(function (i) {
+      return '<tr data-test="rev-' + i.sku + '"><td><code>' + Anden.esc(i.sku) + '</code></td>' +
+        '<td class="num">' + i.cantidad + '</td><td class="num">' + Anden.colones(i.precio) + '</td>' +
+        '<td class="num">' + Anden.colones(i.precio * i.cantidad) + '</td></tr>';
+    }).join('');
+    document.getElementById('rev-direccion').textContent = dir.value.trim();
+    document.getElementById('rev-telefono').textContent = tel.value.trim();
+    document.getElementById('rev-cupon').textContent = cupon ? cupon.codigo : 'ninguno';
+    document.getElementById('rev-monto').textContent = Anden.colones(c.monto);
+    document.getElementById('rev-descuento').textContent = (c.descuento ? '− ' : '') + Anden.colones(c.descuento);
+    document.getElementById('rev-envio').textContent = Anden.colones(c.envio);
+    document.getElementById('rev-total').textContent = Anden.colones(c.total);
+    irA(3);
+  });
+
+  document.getElementById('acepto').addEventListener('change', function (e) {
+    document.getElementById('btn-confirmar').disabled = !e.target.checked;
+  });
+
+  document.getElementById('btn-confirmar').addEventListener('click', function () {
+    var boton = this;
+    boton.disabled = true;
+    boton.textContent = 'Enviando…';
+    var llave = 'portal-' + Date.now() + '-' + Math.random().toString(16).slice(2);
+    Anden.api('POST', '/pedidos', {
+      items: carrito.map(function (i) { return { sku: i.sku, cantidad: i.cantidad }; }),
+      cupon: cupon ? cupon.codigo : undefined
+    }, { idempotencia: llave })
+      .then(function (r) {
+        document.getElementById('etapa-3').classList.add('oculto');
+        document.getElementById('etapa-ok').classList.remove('oculto');
+        document.getElementById('paso-3').classList.add('hecho');
+        document.getElementById('numero-pedido').textContent = r.datos.id;
+        document.getElementById('total-confirmado').textContent =
+          'Total cobrado: ' + Anden.colones(r.datos.total) +
+          ' · estado inicial: ' + r.datos.estado;
+        Anden.toast('Pedido ' + r.datos.id + ' creado', 'ok');
+        window.scrollTo(0, 0);
+      })
+      .catch(function (err) {
+        boton.disabled = false;
+        boton.textContent = 'Confirmar pedido';
+        Anden.avisar('#zona-aviso', 'error',
+          'La API rechazó el pedido (' + err.estado + ' ' + err.codigo + ')', err.message);
+        Anden.toast('No se creó el pedido', 'error');
+        window.scrollTo(0, 0);
+      });
+  });
+
+  document.getElementById('btn-otro').addEventListener('click', function () {
+    carrito = []; cupon = null;
+    document.getElementById('direccion').value = '';
+    document.getElementById('telefono').value = '';
+    document.getElementById('cupon').value = '';
+    document.getElementById('acepto').checked = false;
+    document.getElementById('btn-confirmar').disabled = true;
+    document.getElementById('btn-confirmar').textContent = 'Confirmar pedido';
+    document.getElementById('estado-cupon').textContent = 'Sin cupón.';
+    pintarCarrito();
+    cargarProductos();
+    irA(1);
+  });
+
+  cargarProductos();
+  pintarCarrito();
+})();
+</script>
+</body>
+</html>

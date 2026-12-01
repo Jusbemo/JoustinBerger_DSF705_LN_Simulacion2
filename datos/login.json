@@ -1,0 +1,69 @@
+{
+  "descripcion": "Data driven del ingreso: 2 casos positivos y 4 negativos. Cada fila tiene id y propósito.",
+  "casos": [
+    {
+      "id": "L01",
+      "tipo": "positivo",
+      "proposito": "El operador entra y llega al catálogo con su nombre y su rol en la barra",
+      "usuario": "usuario_qa",
+      "clave": "Qa#2026",
+      "esperado": { "resultado": "ingresa", "nombre": "Ana Rojas", "rol": "operador" }
+    },
+    {
+      "id": "L02",
+      "tipo": "positivo",
+      "proposito": "El administrador entra y la barra muestra el rol admin",
+      "usuario": "admin_qa",
+      "clave": "Admin#2026",
+      "esperado": { "resultado": "ingresa", "nombre": "Luis Mora", "rol": "admin" }
+    },
+    {
+      "id": "L03",
+      "tipo": "negativo",
+      "proposito": "Clave incorrecta: la API responde 401 y el portal muestra el aviso de error",
+      "usuario": "usuario_qa",
+      "clave": "ClaveIncorrecta#1",
+      "esperado": {
+        "resultado": "aviso",
+        "titulo": "No se pudo ingresar",
+        "mensaje": "Usuario o clave incorrectos."
+      }
+    },
+    {
+      "id": "L04",
+      "tipo": "negativo",
+      "proposito": "Cuenta desactivada: la API responde 403 y el aviso es distinto al de clave incorrecta",
+      "usuario": "bloqueado_qa",
+      "clave": "Bloqueo#2026",
+      "esperado": {
+        "resultado": "aviso",
+        "titulo": "Esta cuenta está desactivada",
+        "mensaje": "Comuníquese con un administrador."
+      }
+    },
+    {
+      "id": "L05",
+      "tipo": "negativo",
+      "proposito": "Usuario vacío: el portal lo rechaza antes de llamar a la API, con mensaje bajo el campo",
+      "usuario": "",
+      "clave": "Qa#2026",
+      "esperado": {
+        "resultado": "error_campo",
+        "campo": "usuario",
+        "mensaje": "El usuario es obligatorio."
+      }
+    },
+    {
+      "id": "L06",
+      "tipo": "negativo",
+      "proposito": "Contraseña vacía: el portal lo rechaza antes de llamar a la API, con mensaje bajo el campo",
+      "usuario": "usuario_qa",
+      "clave": "",
+      "esperado": {
+        "resultado": "error_campo",
+        "campo": "clave",
+        "mensaje": "La contraseña es obligatoria."
+      }
+    }
+  ]
+}

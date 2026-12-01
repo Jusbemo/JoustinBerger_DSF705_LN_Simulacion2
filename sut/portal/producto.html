@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ficha de producto · Portal Andén</title>
+<link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+<main>
+  <div class="cabecera-pagina">
+    <div>
+      <h1 data-test="titulo-pagina">Nuevo producto</h1>
+      <p>El formulario más completo del portal: texto, número, lista, lista múltiple, radio, casilla,
+         interruptor, fecha, hora, rango, color, archivo, autocompletado y campos que se habilitan
+         según la categoría.</p>
+    </div>
+    <div class="acciones">
+      <a class="boton" href="/catalogo.html" data-test="btn-volver">← Volver al catálogo</a>
+    </div>
+  </div>
+
+  <div id="zona-aviso"></div>
+  <div id="resumen-errores" class="oculto"></div>
+
+  <form id="form-producto" novalidate data-test="form-producto">
+    <div class="rejilla-2">
+
+      <div class="tarjeta">
+        <h2>Datos que viajan a la API</h2>
+        <p class="ayuda">Estos campos son los que valida el servidor. Si los deja mal, la API responde
+           400 y el portal pinta el error bajo el campo exacto.</p>
+
+        <div class="campo">
+          <label for="sku">SKU <span aria-hidden="true">*</span></label>
+          <input type="text" id="sku" name="sku" required placeholder="arroz-1kg"
+                 pattern="[a-z0-9-]+" data-test="campo-sku" aria-describedby="pista-sku">
+          <div class="pista" id="pista-sku">Minúsculas, dígitos y guiones. No se puede repetir.</div>
+        </div>
+
+        <div class="campo">
+          <label for="nombre">Nombre comercial <span aria-hidden="true">*</span></label>
+          <input type="text" id="nombre" name="nombre" required minlength="3" maxlength="60"
+                 placeholder="Arroz 1 kg" data-test="campo-nombre">
+        </div>
+
+        <div class="campo">
+          <label for="categoria">Categoría <span aria-hidden="true">*</span></label>
+          <select id="categoria" name="categoria" required data-test="campo-categoria">
+            <option value="">— Seleccione —</option>
+            <option value="abarrotes">Abarrotes</option>
+            <option value="lacteos">Lácteos</option>
+            <option value="farmacia">Farmacia</option>
+            <option value="limpieza">Limpieza</option>
+          </select>
+          <div class="pista">Al elegir «Farmacia» o «Lácteos» se habilitan campos adicionales.</div>
+        </div>
+
+        <div class="rejilla">
+          <div class="campo">
+            <label for="precio">Precio en colones <span aria-hidden="true">*</span></label>
+            <input type="number" id="precio" name="precio" required min="1" step="1"
+                   placeholder="1500" data-test="campo-precio">
+          </div>
+          <div class="campo">
+            <label for="inventario">Inventario (unidades) <span aria-hidden="true">*</span></label>
+            <input type="number" id="inventario" name="inventario" required min="0" step="1"
+                   placeholder="50" data-test="campo-inventario">
+          </div>
+        </div>
+
+        <div class="campo">
+          <label class="interruptor" for="activo">
+            <input type="checkbox" id="activo" name="activo" checked data-test="campo-activo">
+            <span class="pista-sw"></span>
+            <span>Producto activo y visible en el catálogo</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h2>Ficha interna</h2>
+        <p class="ayuda">Campos que el portal valida pero no envía a la API. Están aquí a propósito:
+           sirven para practicar todos los tipos de control.</p>
+
+        <div class="campo">
+          <label for="proveedor">Proveedor</label>
+          <input type="text" id="proveedor" name="proveedor" list="lista-proveedores"
+                 placeholder="Escriba para ver sugerencias" data-test="campo-proveedor">
+          <datalist id="lista-proveedores" data-test="sugerencias-proveedor">
+            <option value="Distribuidora Central"></option>
+            <option value="Lácteos del Valle"></option>
+            <option value="Farmacéutica Nacional"></option>
+            <option value="Limpieza Total S.A."></option>
+            <option value="Granos de Oro"></option>
+          </datalist>
+        </div>
+
+        <div class="rejilla">
+          <div class="campo">
+            <label for="fecha_ingreso">Fecha de ingreso</label>
+            <input type="date" id="fecha_ingreso" name="fecha_ingreso" data-test="campo-fecha">
+          </div>
+          <div class="campo">
+            <label for="hora_reposicion">Hora de reposición</label>
+            <input type="time" id="hora_reposicion" name="hora_reposicion" value="06:00"
+                   data-test="campo-hora">
+          </div>
+        </div>
+
+        <fieldset data-test="grupo-unidad">
+          <legend>Unidad de medida</legend>
+          <div class="opciones">
+            <label class="opcion"><input type="radio" name="unidad" value="unidad" checked
+                   data-test="unidad-unidad"> Unidad</label>
+            <label class="opcion"><input type="radio" name="unidad" value="kilogramo"
+                   data-test="unidad-kilogramo"> Kilogramo</label>
+            <label class="opcion"><input type="radio" name="unidad" value="litro"
+                   data-test="unidad-litro"> Litro</label>
+            <label class="opcion"><input type="radio" name="unidad" value="paquete"
+                   data-test="unidad-paquete"> Paquete</label>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="etiquetas">Etiquetas (puede elegir varias)</label>
+          <select id="etiquetas" name="etiquetas" multiple size="5" data-test="campo-etiquetas">
+            <option value="promocion">En promoción</option>
+            <option value="temporada">De temporada</option>
+            <option value="importado">Importado</option>
+            <option value="fragil">Frágil</option>
+            <option value="voluminoso">Voluminoso</option>
+          </select>
+          <div class="pista">Sostenga Ctrl o Cmd para seleccionar más de una.</div>
+        </div>
+
+        <div class="campo" id="caja-temperatura">
+          <label for="temperatura">Temperatura de conservación: <output id="valor-temperatura"
+                 for="temperatura" data-test="valor-temperatura">4</output> °C</label>
+          <input type="range" id="temperatura" name="temperatura" min="-20" max="25" value="4"
+                 step="1" disabled data-test="campo-temperatura">
+          <div class="pista" data-test="pista-temperatura">Se habilita al elegir la categoría «Lácteos».</div>
+        </div>
+
+        <div class="campo">
+          <label class="opcion" for="requiere_receta">
+            <input type="checkbox" id="requiere_receta" name="requiere_receta" disabled
+                   data-test="campo-receta">
+            <span>Requiere receta médica</span>
+          </label>
+          <div class="pista" data-test="pista-receta">Se habilita al elegir la categoría «Farmacia».</div>
+        </div>
+
+        <div class="rejilla">
+          <div class="campo">
+            <label for="color_etiqueta">Color de la etiqueta</label>
+            <input type="color" id="color_etiqueta" name="color_etiqueta" value="#2a7f8e"
+                   style="width:72px;height:38px;padding:3px" data-test="campo-color">
+          </div>
+          <div class="campo">
+            <label for="imagen">Imagen del producto</label>
+            <input type="file" id="imagen" name="imagen" accept="image/*" data-test="campo-imagen">
+            <div class="pista" id="nombre-archivo" data-test="nombre-archivo">Ningún archivo seleccionado</div>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="notas">Notas internas</label>
+          <textarea id="notas" name="notas" maxlength="200" placeholder="Observaciones de bodega…"
+                    data-test="campo-notas"></textarea>
+          <div class="pista"><span id="contador-notas" data-test="contador-notas">0</span> de 200 caracteres</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tarjeta">
+      <div class="acciones">
+        <button type="submit" class="primario" id="btn-guardar" data-test="btn-guardar">Guardar producto</button>
+        <button type="button" id="btn-cancelar" data-test="btn-cancelar">Cancelar</button>
+        <button type="reset" id="btn-limpiar" data-test="btn-limpiar">Limpiar formulario</button>
+        <span id="estado-form" class="pista" data-test="estado-form"></span>
+      </div>
+    </div>
+  </form>
+</main>
+
+<footer class="pie"><span>Andén Lab · ficha de producto</span><span id="pie-id"></span></footer>
+
+<script src="/app.js"></script>
+<script>
+(function () {
+  var id = Anden.parametro('id');
+  var permiso = id ? 'productos:editar' : 'productos:crear';
+  if (!Anden.proteger(permiso)) return;
+
+  var form = document.getElementById('form-producto');
+  var guardar = document.getElementById('btn-guardar');
+  var categoria = document.getElementById('categoria');
+
+  if (id) {
+    document.querySelector('[data-test="titulo-pagina"]').textContent = 'Editar producto';
+    document.getElementById('pie-id').textContent = 'Editando ' + id;
+    document.getElementById('sku').readOnly = false;
+  }
+
+  /* ── campos que dependen de la categoría ── */
+  function aplicarReglasCategoria() {
+    var v = categoria.value;
+    var receta = document.getElementById('requiere_receta');
+    var temp = document.getElementById('temperatura');
+    receta.disabled = v !== 'farmacia';
+    if (receta.disabled) receta.checked = false;
+    temp.disabled = v !== 'lacteos';
+    document.querySelector('[data-test="pista-receta"]').textContent = v === 'farmacia'
+      ? 'Marque la casilla si el producto exige receta.'
+      : 'Se habilita al elegir la categoría «Farmacia».';
+    document.querySelector('[data-test="pista-temperatura"]').textContent = v === 'lacteos'
+      ? 'Mueva el control hasta la temperatura de conservación.'
+      : 'Se habilita al elegir la categoría «Lácteos».';
+  }
+  categoria.addEventListener('change', aplicarReglasCategoria);
+  aplicarReglasCategoria();
+
+  document.getElementById('temperatura').addEventListener('input', function (e) {
+    document.getElementById('valor-temperatura').textContent = e.target.value;
+  });
+  document.getElementById('notas').addEventListener('input', function (e) {
+    document.getElementById('contador-notas').textContent = e.target.value.length;
+  });
+  document.getElementById('imagen').addEventListener('change', function (e) {
+    var f = e.target.files && e.target.files[0];
+    document.getElementById('nombre-archivo').textContent = f
+      ? f.name + ' (' + Math.round(f.size / 1024) + ' KB)' : 'Ningún archivo seleccionado';
+  });
+  document.getElementById('btn-cancelar').addEventListener('click', function () {
+    location.href = '/catalogo.html';
+  });
+  form.addEventListener('reset', function () {
+    setTimeout(function () {
+      Anden.limpiarErrores(form);
+      document.getElementById('resumen-errores').classList.add('oculto');
+      document.getElementById('contador-notas').textContent = '0';
+      document.getElementById('nombre-archivo').textContent = 'Ningún archivo seleccionado';
+      document.getElementById('valor-temperatura').textContent = '4';
+      aplicarReglasCategoria();
+    }, 0);
+  });
+
+  /* ── carga en modo edición ── */
+  if (id) {
+    document.getElementById('estado-form').textContent = 'Cargando el producto…';
+    Anden.api('GET', '/productos/' + id).then(function (r) {
+      var p = r.datos;
+      document.getElementById('sku').value = p.sku;
+      document.getElementById('nombre').value = p.nombre;
+      categoria.value = p.categoria;
+      document.getElementById('precio').value = p.precio;
+      document.getElementById('inventario').value = p.inventario;
+      document.getElementById('activo').checked = !!p.activo;
+      aplicarReglasCategoria();
+      document.getElementById('estado-form').textContent = 'Producto ' + p.id + ' cargado';
+      guardar.textContent = 'Guardar cambios';
+    }).catch(function (err) {
+      Anden.avisar('#zona-aviso', 'error', 'No se pudo cargar el producto', err.message);
+      guardar.disabled = true;
+    });
+  }
+
+  /* ── validación del lado del portal ── */
+  function validar() {
+    Anden.limpiarErrores(form);
+    var fallos = [];
+    var sku = document.getElementById('sku');
+    var nombre = document.getElementById('nombre');
+    var precio = document.getElementById('precio');
+    var inventario = document.getElementById('inventario');
+
+    if (!sku.value.trim()) fallos.push([sku, 'El SKU es obligatorio.']);
+    else if (!/^[a-z0-9-]+$/.test(sku.value.trim()))
+      fallos.push([sku, 'El SKU solo admite minúsculas, dígitos y guiones.']);
+
+    if (!nombre.value.trim()) fallos.push([nombre, 'El nombre es obligatorio.']);
+    else if (nombre.value.trim().length < 3)
+      fallos.push([nombre, 'El nombre debe tener al menos 3 caracteres.']);
+
+    if (!categoria.value) fallos.push([categoria, 'Elija una categoría.']);
+
+    if (precio.value === '') fallos.push([precio, 'El precio es obligatorio.']);
+    else if (Number(precio.value) < 1) fallos.push([precio, 'El precio debe ser mayor que cero.']);
+
+    if (inventario.value === '') fallos.push([inventario, 'El inventario es obligatorio.']);
+    else if (Number(inventario.value) < 0) fallos.push([inventario, 'El inventario no puede ser negativo.']);
+    else if (!Number.isInteger(Number(inventario.value)))
+      fallos.push([inventario, 'El inventario debe ser un número entero de unidades.']);
+
+    fallos.forEach(function (f) { Anden.marcarError(f[0], f[1]); });
+
+    var resumen = document.getElementById('resumen-errores');
+    if (fallos.length) {
+      resumen.className = 'aviso error';
+      resumen.setAttribute('role', 'alert');
+      resumen.setAttribute('data-test', 'resumen-errores');
+      resumen.innerHTML = '<strong data-test="resumen-titulo">Hay ' + fallos.length +
+        ' campo' + (fallos.length === 1 ? '' : 's') + ' con problemas</strong><ul>' +
+        fallos.map(function (f) {
+          return '<li>' + Anden.esc(f[0].previousElementSibling ?
+            f[0].previousElementSibling.textContent.replace(' *', '') : f[0].id) + ': ' +
+            Anden.esc(f[1]) + '</li>';
+        }).join('') + '</ul>';
+      resumen.classList.remove('oculto');
+      fallos[0][0].focus();
+    } else {
+      resumen.classList.add('oculto');
+      resumen.innerHTML = '';
+    }
+    return fallos.length === 0;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    Anden.limpiarAviso('#zona-aviso');
+    if (!validar()) { Anden.toast('Revise los campos marcados', 'error'); return; }
+
+    var cuerpo = {
+      sku: document.getElementById('sku').value.trim(),
+      nombre: document.getElementById('nombre').value.trim(),
+      categoria: categoria.value,
+      precio: Number(document.getElementById('precio').value),
+      inventario: Number(document.getElementById('inventario').value),
+      activo: document.getElementById('activo').checked
+    };
+
+    guardar.disabled = true;
+    guardar.textContent = 'Guardando…';
+    document.getElementById('estado-form').textContent = 'Enviando a la API…';
+
+    var peticion = id
+      ? Anden.api('PUT', '/productos/' + id, cuerpo)
+      : Anden.api('POST', '/productos', cuerpo);
+
+    peticion.then(function (r) {
+      Anden.toast(id ? 'Producto actualizado' : 'Producto creado: ' + r.datos.id, 'ok');
+      document.getElementById('estado-form').textContent =
+        (id ? 'Actualizado ' : 'Creado ') + r.datos.id;
+      setTimeout(function () { location.href = '/catalogo.html'; }, 900);
+    }).catch(function (err) {
+      guardar.disabled = false;
+      guardar.textContent = id ? 'Guardar cambios' : 'Guardar producto';
+      document.getElementById('estado-form').textContent = '';
+      Anden.pintarFallosApi(form, err);
+      Anden.avisar('#zona-aviso', 'error',
+        'La API rechazó el producto (' + err.estado + ' ' + err.codigo + ')', err.message);
+      Anden.toast('No se guardó: ' + err.codigo, 'error');
+    });
+  });
+})();
+</script>
+</body>
+</html>
